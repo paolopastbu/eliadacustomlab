@@ -689,30 +689,101 @@
 }
 
 /* ------------------------------------------------------------------ *
- *  Lightbox
+ *  Lightbox: la foto è una stampa su un "tavolo" colorato
  * ------------------------------------------------------------------ */
+.lb-stage {
+  /* le misure della foto si calcolano sullo spazio che resta (unità cqw/cqh) */
+  container-type: size;
+}
+.lb-card {
+  --lb-p: clamp(0.6rem, 1.6vw, 1.1rem);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: min(100cqw, 17rem);
+  margin: 0;
+  padding: var(--lb-p) var(--lb-p) 0;
+  background: var(--color-white);
+  border: var(--line) solid var(--color-ink);
+  /* spessore della carta + ombra piena a pennarello, come i pulsanti */
+  box-shadow: 6px 7px 0 0 var(--color-ink);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.lb-card:active {
+  cursor: grabbing;
+}
+.lb-card--bare {
+  padding-bottom: var(--lb-p);
+}
+.lb-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: calc(100cqw - 2 * var(--lb-p) - 0.5rem);
+  max-height: calc(100cqh - 2 * var(--lb-p) - var(--lb-cap, 0rem) - 1rem);
+  object-fit: contain;
+}
+.lb-cap {
+  width: 100%;
+  padding: 0.75rem 0.4rem 0.85rem;
+  text-align: center;
+}
+
+.lb-count {
+  display: inline-flex;
+  gap: 0.35em;
+  align-items: baseline;
+  padding: 0.32rem 1rem 0.26rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: var(--color-ink);
+  background: var(--color-white);
+  border: var(--line) solid var(--color-ink);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 0 var(--color-ink);
+  rotate: -3deg;
+}
+
 .lb-icon-btn {
   display: inline-grid;
   place-items: center;
   width: 3rem;
   height: 3rem;
-  border: 2px solid var(--color-paper);
-  border-radius: 999px;
-  background: rgb(9 9 9 / 0.62);
-  color: var(--color-paper);
-  transition:
-    background-color 0.2s,
-    color 0.2s,
-    rotate 0.3s var(--ease-brush);
-}
-.lb-icon-btn:hover {
-  background: var(--color-paper);
   color: var(--color-ink);
-  rotate: -6deg;
+  background: var(--color-white);
+  border: var(--line) solid var(--color-ink);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 0 var(--color-ink);
+  transition:
+    scale 0.28s var(--ease-brush),
+    rotate 0.28s var(--ease-brush),
+    box-shadow 0.28s var(--ease-brush),
+    background-color 0.2s,
+    color 0.2s;
 }
-.lb-icon-btn:focus-visible {
-  outline-color: var(--color-yellow);
-  box-shadow: none;
+.lb-icon-btn--ink {
+  color: var(--color-paper);
+  background: var(--color-ink);
+}
+@media (hover: hover) {
+  .lb-icon-btn:hover {
+    color: var(--color-paper);
+    background: var(--color-ink);
+    rotate: -7deg;
+    box-shadow: 4px 4px 0 0 var(--color-ink);
+  }
+  .lb-icon-btn--ink:hover {
+    color: var(--color-ink);
+    background: var(--color-white);
+  }
+}
+.lb-icon-btn:active {
+  scale: 0.94;
+  box-shadow: 1px 1px 0 0 var(--color-ink);
 }
 
 /* Tablet (768–1023): foto a larghezza contenuta, allineata a lato come in un impaginato */

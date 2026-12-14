@@ -45,6 +45,8 @@ export function PhotoArchiveSection() {
   const c = copy.archive
   const [filter, setFilter] = useState<'all' | GalleryCategory>('all')
   const [openIndex, setOpenIndex] = useState<number | null>(null)
+  // dove si trova la miniatura cliccata: da lì esce la foto ingrandita
+  const [origin, setOrigin] = useState<{ x: number; y: number } | null>(null)
 
   // precarica la lightbox quando il browser è libero (o al primo hover/focus sulle foto)
   useEffect(() => {
@@ -146,7 +148,11 @@ export function PhotoArchiveSection() {
                       data-gallery-id={e.id}
                       aria-haspopup="dialog"
                       aria-label={`Ingrandisci: ${e.title ?? e.alt}`}
-                      onClick={() => setOpenIndex(pIndex)}
+                      onClick={(ev) => {
+                        const r = ev.currentTarget.getBoundingClientRect()
+                        setOrigin({ x: r.left + r.width / 2, y: r.top + r.height / 2 })
+                        setOpenIndex(pIndex)
+                      }}
                     >
                       <PolaroidPhoto
                         src={e.src}
@@ -187,7 +193,7 @@ export function PhotoArchiveSection() {
       </div>
 
       <Suspense fallback={null}>
-        <PhotoLightbox photos={photos} index={openIndex} onIndexChange={setOpenIndex} />
+        <PhotoLightbox photos={photos} index={openIndex} onIndexChange={setOpenIndex} origin={origin} />
       </Suspense>
       <ArtistGreeter slot="archive" />
     </section>
