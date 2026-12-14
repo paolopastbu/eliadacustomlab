@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200">
+  <title>Segnaposto: CONTATTI · SNEAKER (foto da sostituire)</title>
+  <defs>
+    <pattern id="p" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="26" height="26" fill="#f6c8ee"/>
+      <rect width="3" height="26" fill="rgba(9,9,9,0.07)"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="1200" fill="url(#p)"/>
+  <rect x="42.00000000000001" y="42.00000000000001" width="1116" height="1116" fill="none" stroke="#090909" stroke-width="4.8" stroke-dasharray="24 19.2" opacity=".55"/>
+  <g transform="translate(324 257.76) scale(8.625)" fill="none" stroke="#090909" stroke-linecap="round" stroke-linejoin="round" opacity=".78">
+    <path d="M8.4 41.3C8.3 39.4 7.4 31.6 7.7 28.7C8 25.9 9.2 23.5 10.7 22.3C12.1 21 15.7 19.5 17.5 20.3C19.3 21.1 21.1 27.8 22.7 27.5C24.3 27.3 26.4 20.7 28.1 18.8C29.7 17 32 14.6 33.5 15.3C35 16 35.9 21.8 38 23.8C40.1 25.7 44.6 26.9 47.4 28.4C50.1 29.9 54.3 32.1 56.3 33.9C58.3 35.7 60.1 38.9 60.7 40.4C61.3 42 60.3 43.7 60.2 44.3" stroke-width="2.1"/>
+    <path d="M4.5 45.1C12.7 44.6 52 43.3 60.4 44C68.8 44.6 61.5 48.2 60.4 49.3C59.3 50.4 60.5 51 53.1 51.4C45.8 51.8 18.5 52.6 11.3 52C4.2 51.5 6.4 48.6 5.4 47.6C4.4 46.6 -3.8 45.6 4.5 45.1Z" stroke-width="2.1"/>
+    <path d="M44.6 43.8C44.8 42.9 44.8 38.8 45.9 37.6C47 36.3 50.9 35.8 51.8 35.5" stroke-width="1.3"/>
+    <path d="M27.6 24L33.1 28.2" stroke-width="1.3"/>
+    <path d="M31.6 19.3L37.6 24.5" stroke-width="1.3"/>
+    <path d="M16.3 32.7L16.4 39" stroke-width="1.3"/>
+    <path d="M13.1 35.7L18.6 35.6" stroke-width="1.3"/>
+    <path d="M10.6 47.5L18.4 47.5" stroke-width="1.3"/>
+    <path d="M23.1 48.1L30.2 47.5" stroke-width="1.3"/>
+    <path d="M34.6 47.1L41.8 47.4" stroke-width="1.3"/>
+  </g>
+  <g font-family="'Courier New', Courier, monospace" text-anchor="middle" fill="#090909">
+    <text x="600" y="1014.24" font-size="48" font-weight="700" letter-spacing="2">CONTATTI · SNEAKER</text>
+    <text x="600" y="1081.44" font-size="35" opacity=".75">quadrata 1:1 · una tua sneaker</text>
+  </g>
+  <g transform="translate(600 114)" font-family="'Courier New', Courier, monospace" text-anchor="middle">
+    <text font-size="30" font-weight="700" fill="#090909" letter-spacing="1.5">FOTO DA SOSTITUIRE</text>
+  </g>
+  <text x="600" y="1128" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="26" fill="#090909" opacity=".6">contact-sneaker.svg · 1200×1200</text>
+</svg>

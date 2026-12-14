@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 960" width="1200" height="960">
+  <title>Segnaposto: MATITE E PENNELLI (foto da sostituire)</title>
+  <defs>
+    <pattern id="p" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="26" height="26" fill="#d8e68a"/>
+      <rect width="3" height="26" fill="rgba(9,9,9,0.07)"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="960" fill="url(#p)"/>
+  <rect x="33.6" y="33.6" width="1132.8" height="892.8" fill="none" stroke="#090909" stroke-width="3.84" stroke-dasharray="19.2 15.36" opacity=".55"/>
+  <g transform="translate(379.2 206.20799999999997) scale(6.9)" fill="none" stroke="#090909" stroke-linecap="round" stroke-linejoin="round" opacity=".78">
+    <path d="M52.5 3.7L59.8 12.1L36.6 36.4L28.6 28.5Z" stroke-width="2.1"/>
+    <path d="M29.7 28.7L36.9 36.2L33.1 41.6L23.2 32.5Z" stroke-width="2.1"/>
+    <path d="M23.1 33.5C25.7 33.7 32.8 39.1 33.6 41.3C34.4 43.6 30.6 46.5 28.4 48.6C26.2 50.8 21.8 54 18.9 55.4C16.1 56.8 10.5 58.7 9.5 57.8C8.5 57 11.2 52.3 12.2 49.7C13.2 47 14.8 42.6 16.4 40.2C18 37.8 20.5 33.4 23.1 33.5Z" stroke-width="2.1"/>
+    <path d="M5.1 61.2C5.9 60.9 9 59.1 10.4 59.1C11.9 59.2 13.4 61.4 15 61.6C16.6 61.8 20.2 60.5 21.1 60.3" stroke-width="1.3"/>
+    <path d="M55.6 7.9L40.8 23.7" stroke-width="1.3"/>
+    <path d="M25.8 39.6L15.8 52.3" stroke-width="1.3"/>
+  </g>
+  <g font-family="'Courier New', Courier, monospace" text-anchor="middle" fill="#090909">
+    <text x="600" y="810.792" font-size="38" font-weight="700" letter-spacing="2">MATITE E PENNELLI</text>
+    <text x="600" y="863.9920000000001" font-size="27" opacity=".75">orizzontale 5:4 · tavolo di lavoro</text>
+  </g>
+  <g transform="translate(600 90.6)" font-family="'Courier New', Courier, monospace" text-anchor="middle">
+    <text font-size="24" font-weight="700" fill="#090909" letter-spacing="1.5">FOTO DA SOSTITUIRE</text>
+  </g>
+  <text x="600" y="902.4" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="21" fill="#090909" opacity=".6">scene-02-brushes.svg · 1200×960</text>
+</svg>

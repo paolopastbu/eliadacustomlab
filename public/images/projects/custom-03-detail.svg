@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900">
+  <title>Segnaposto: CUSTOM 03 · DETTAGLIO (foto da sostituire)</title>
+  <defs>
+    <pattern id="p" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="26" height="26" fill="#f7cfae"/>
+      <rect width="3" height="26" fill="rgba(9,9,9,0.07)"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="900" fill="url(#p)"/>
+  <rect x="31.500000000000004" y="31.500000000000004" width="837" height="837" fill="none" stroke="#090909" stroke-width="3.6" stroke-dasharray="18 14.4" opacity=".55"/>
+  <g transform="translate(243 193.32) scale(6.46875)" fill="none" stroke="#090909" stroke-linecap="round" stroke-linejoin="round" opacity=".78">
+    <path d="M31.5 55.7C30.1 54.4 25.3 50.2 22.2 47.4C19.1 44.5 13 40.1 10.8 36.6C8.6 33.1 6.9 27.3 7.3 24.1C7.8 20.9 11.4 17 13.5 15.1C15.7 13.2 19.4 10.8 21.6 11.3C23.9 11.9 26.9 16.5 28.4 18.4C30 20.4 31.2 24.6 32.1 24.5C33.1 24.4 33.2 19.4 34.8 17.6C36.4 15.9 40.1 13.1 42.8 12.6C45.5 12.2 50.6 12.9 52.6 14.6C54.6 16.3 56 20.7 56 23.9C56 27 54.6 32.1 52.6 35.5C50.6 38.9 45.6 43.3 42.6 46.5C39.5 49.6 34.7 55.6 32.3 56.2C29.8 56.9 27.2 51.6 26.3 50.8" stroke-width="2.1"/>
+    <path d="M13.9 21.4L15.8 16.6" stroke-width="1.3"/>
+    <path d="M35.9 31.8L42.8 24.7" stroke-width="1.3"/>
+    <path d="M33 37.7L41 30.8" stroke-width="1.3"/>
+  </g>
+  <g font-family="'Courier New', Courier, monospace" text-anchor="middle" fill="#090909">
+    <text x="450" y="760.6800000000001" font-size="36" font-weight="700" letter-spacing="2">CUSTOM 03 · DETTAGLIO</text>
+    <text x="450" y="811.08" font-size="26" opacity=".75">quadrata 1:1 · particolare dipinto</text>
+  </g>
+  <g transform="translate(450 85.5)" font-family="'Courier New', Courier, monospace" text-anchor="middle">
+    <text font-size="22" font-weight="700" fill="#090909" letter-spacing="1.5">FOTO DA SOSTITUIRE</text>
+  </g>
+  <text x="450" y="846" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="20" fill="#090909" opacity=".6">custom-03-detail.svg · 900×900</text>
+</svg>

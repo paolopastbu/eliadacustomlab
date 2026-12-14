@@ -1,0 +1,790 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------ *
+ *  Font self-hosted (@fontsource). Solo il sottoinsieme latino e solo
+ *  woff2: il sito è in italiano, quindi greco/cirillico/vietnamita non
+ *  servono e non finiscono nel pacchetto pubblicato.
+ *  Se aggiungi una lingua con altri alfabeti, importa il sottoinsieme.
+ * ------------------------------------------------------------------ */
+@font-face {
+  font-family: 'Caveat Brush';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../node_modules/@fontsource/caveat-brush/files/caveat-brush-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Covered By Your Grace';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../node_modules/@fontsource/covered-by-your-grace/files/covered-by-your-grace-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Instrument Sans Variable';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../../node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Manrope Variable';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* ------------------------------------------------------------------ *
+ *  DESIGN TOKEN
+ *  Colori campionati dagli screenshot di riferimento (media di 8x8 px
+ *  sui fondi piatti):   giallo #ffcf3b · rosa #fea7ef · lime #c4dc49
+ *  I valori "indicativi" del brief erano #FFD13D / #F8A3EC / #C1DB49.
+ * ------------------------------------------------------------------ */
+@theme {
+  --color-*: initial;
+  --color-yellow: #ffcf3b;
+  --color-yellow-deep: #ffc103;
+  --color-pink: #fea7ef;
+  --color-pink-deep: #e98fda;
+  --color-lime: #c4dc49;
+  --color-lime-deep: #a7c02a;
+  --color-ink: #090909;
+  --color-paper: #fafafa;
+  --color-cream: #fff3c4;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-hand: 'Caveat Brush', 'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive;
+  --font-note: 'Covered By Your Grace', 'Bradley Hand', 'Segoe Print', cursive;
+  --font-display: 'Instrument Sans Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Manrope Variable', 'Helvetica Neue', Arial, sans-serif;
+
+  --breakpoint-xs: 30rem;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+
+  --ease-brush: cubic-bezier(0.22, 0.8, 0.28, 1);
+}
+
+:root {
+  --header-h: 4.25rem;
+  --gutter: clamp(1.25rem, 4.2vw, 4.5rem);
+  --line: 2px;
+  --page-max: 1440px;
+  color-scheme: light;
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --header-h: 7.25rem;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ *  BASE
+ * ------------------------------------------------------------------ */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    background: var(--color-yellow);
+    scroll-padding-top: calc(var(--header-h) - 1rem);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: var(--color-ink);
+    background: var(--color-yellow);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-yellow);
+  }
+
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  /* Focus sempre visibile, leggibile su tutti i fondi colorati */
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--color-paper);
+    border-radius: 6px;
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ *  TIPOGRAFIA — tre trattamenti
+ * ------------------------------------------------------------------ */
+@layer components {
+  /* 1. Hero: sans pulito, maiuscolo, interlinea compatta */
+  .type-hero {
+    font-family: var(--font-display);
+    font-weight: 450;
+    font-variation-settings: 'wght' 450;
+    text-transform: uppercase;
+    letter-spacing: -0.045em;
+    line-height: 0.88;
+  }
+
+  /* 2. Titoli di sezione: pennarello spesso e irregolare */
+  .type-hand {
+    font-family: var(--font-hand);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+
+  /* annotazioni a matita / penna sottile */
+  .type-note {
+    font-family: var(--font-note);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: 0.005em;
+  }
+
+  /* etichette in maiuscolo (THE IDEA / THE HANDWORK) */
+  .type-label {
+    font-family: var(--font-display);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    font-size: clamp(1.15rem, 1.1rem + 0.35vw, 1.5rem);
+    line-height: 1.1;
+  }
+
+  .type-body {
+    font-family: var(--font-body);
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.3rem);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  /* ---------------------------------------------------------------- *
+   *  Layout di sezione
+   * ---------------------------------------------------------------- */
+  .section {
+    position: relative;
+    isolation: isolate;
+    overflow-x: clip;
+  }
+
+  .section-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: var(--page-max);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  /* ---------------------------------------------------------------- *
+   *  Texture: strati sovrapposti al fondo piatto della sezione.
+   *  Ogni sezione combina strati diversi (vedi PaperTexture.tsx)
+   * ---------------------------------------------------------------- */
+  .tex {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    user-select: none;
+  }
+  .tex--grain-fine {
+    background-image: url('/textures/grain-fine.svg');
+    background-size: 240px 240px;
+    mix-blend-mode: soft-light;
+  }
+  .tex--grain-coarse {
+    background-image: url('/textures/grain-coarse.svg');
+    background-size: 360px 360px;
+    mix-blend-mode: soft-light;
+  }
+  .tex--mottle {
+    background-image: url('/textures/mottle.svg');
+    background-size: 900px 900px;
+    mix-blend-mode: multiply;
+  }
+  .tex--fibers {
+    background-image: url('/textures/paper-fibers.svg');
+    background-size: 420px 420px;
+    mix-blend-mode: multiply;
+  }
+  .tex--halftone {
+    background-image: url('/textures/halftone.svg');
+    background-size: 12px 12px;
+    mix-blend-mode: multiply;
+  }
+  .tex--notebook {
+    background-image: url('/textures/notebook.svg');
+    background-size: 32px 32px;
+  }
+
+  /* ---------------------------------------------------------------- *
+   *  Pulsanti
+   * ---------------------------------------------------------------- */
+  .btn-pill {
+    --btn-bg: var(--color-white);
+    --btn-fg: var(--color-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    padding: 0.95em 1.9em;
+    font-family: var(--font-display);
+    font-weight: 450;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1;
+    text-decoration: none;
+    color: var(--btn-fg);
+    background: var(--btn-bg);
+    border: var(--line) solid var(--color-ink);
+    border-radius: 999px;
+    box-shadow: 0 0 0 0 var(--color-ink);
+    transition:
+      transform 0.28s var(--ease-brush),
+      box-shadow 0.28s var(--ease-brush),
+      background-color 0.2s;
+    will-change: transform;
+  }
+  .btn-pill:hover,
+  .btn-pill:focus-visible {
+    transform: rotate(-2.5deg) translate(-2px, -2px);
+    box-shadow: 4px 4px 0 0 var(--color-ink);
+  }
+  .btn-pill:active {
+    transform: rotate(-1deg) translate(0, 0);
+    box-shadow: 1px 1px 0 0 var(--color-ink);
+  }
+  .btn-pill--ink {
+    --btn-bg: var(--color-ink);
+    --btn-fg: var(--color-paper);
+    font-size: 1rem;
+    padding: 1.15em 2.2em;
+  }
+  .btn-pill--ink:hover,
+  .btn-pill--ink:focus-visible {
+    box-shadow: 4px 4px 0 0 var(--color-pink);
+  }
+
+  /* sottolineatura a pennarello al passaggio (link testuali) */
+  .link-ink {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+    text-decoration-skip-ink: none;
+    transition: text-decoration-color 0.2s;
+  }
+  .link-ink:hover {
+    text-decoration-color: var(--color-pink-deep);
+  }
+
+  /* ---------------------------------------------------------------- *
+   *  Fotografie incorniciate
+   * ---------------------------------------------------------------- */
+  .print-frame {
+    background: var(--color-white);
+    padding: clamp(6px, 0.8vw, 12px);
+    /* spessore della carta, non ombra "da UI" */
+    box-shadow:
+      0 1px 0 rgba(9, 9, 9, 0.22),
+      1px 2px 0 rgba(9, 9, 9, 0.1);
+  }
+  .print-frame--polaroid {
+    padding-bottom: clamp(30px, 4vw, 52px);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ *  Skip-link
+ * ------------------------------------------------------------------ */
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.7rem 1.1rem;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-display);
+  text-decoration: none;
+  border-radius: 999px;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ------------------------------------------------------------------ *
+ *  Rispetto di prefers-reduced-motion
+ * ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .btn-pill:hover,
+  .btn-pill:focus-visible {
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ *  EditorialFrame — linee nere, divisore verticale, nodo bianco
+ *  Mobile: titolo → foto → testo. Desktop: due colonne.
+ * ------------------------------------------------------------------ */
+.frame {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'head' 'media' 'body';
+}
+.frame__text {
+  display: contents;
+}
+.frame__head {
+  grid-area: head;
+  padding-top: clamp(2.6rem, 9vw, 4rem);
+  padding-bottom: 1.6rem;
+}
+.frame__body {
+  grid-area: body;
+  padding-top: 1.9rem;
+  padding-bottom: clamp(3rem, 9vw, 4.5rem);
+}
+.frame__media {
+  grid-area: media;
+  position: relative;
+}
+/* riserva l'altezza in base alla larghezza; con più spazio disponibile la foto si allunga */
+.frame__media::before {
+  content: '';
+  display: block;
+  padding-top: var(--media-h, 100%);
+}
+.frame__line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 3;
+}
+.frame__line--top {
+  top: -3px;
+}
+.frame__line--bottom {
+  bottom: -3px;
+}
+.frame__vline {
+  display: none;
+}
+.frame__node {
+  position: absolute;
+  z-index: 4;
+  right: 12%;
+}
+.frame__node--top {
+  top: 0;
+  transform: translateY(-50%);
+}
+.frame__node--bottom {
+  bottom: 0;
+  transform: translateY(50%);
+}
+
+@media (min-width: 64rem) {
+  .frame {
+    grid-template-columns: var(--split) minmax(0, 1fr);
+    grid-template-areas: 'text media';
+  }
+  .frame--media-left {
+    grid-template-columns: minmax(0, 1fr) var(--split);
+    grid-template-areas: 'media text';
+  }
+  .frame__text {
+    display: flex;
+    grid-area: text;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 4vw, 4rem) clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 8.4vw, 7.8rem);
+  }
+  .frame--media-left .frame__text {
+    padding-left: clamp(2.5rem, 5.5vw, 5rem);
+    padding-right: clamp(1rem, 4vw, 4rem);
+  }
+  .frame__head,
+  .frame__body {
+    grid-area: auto;
+    padding: 0;
+  }
+  .frame__body {
+    padding-top: clamp(1.6rem, 3vw, 2.8rem);
+  }
+  .frame__vline {
+    display: block;
+    position: absolute;
+    top: -3px;
+    bottom: -3px;
+    z-index: 3;
+    left: var(--split);
+    transform: translateX(-50%);
+  }
+  .frame--media-left .frame__vline {
+    left: calc(100% - var(--split));
+  }
+  .frame__node {
+    right: auto;
+    left: var(--split);
+    transform: translate(-50%, -50%);
+  }
+  .frame__node--bottom {
+    transform: translate(-50%, 50%);
+  }
+  .frame--media-left .frame__node {
+    left: calc(100% - var(--split));
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ *  Processo: piccole irregolarità solo con 3 colonne
+ * ------------------------------------------------------------------ */
+@media (min-width: 80rem) {
+  .process-list {
+    --wob: 1;
+  }
+}
+
+/* foto di dettaglio che sporge sotto la foto principale (mobile) */
+.frame--overlap .frame__body {
+  padding-top: clamp(3.6rem, 12vw, 5rem);
+}
+@media (min-width: 64rem) {
+  .frame--overlap .frame__body {
+    padding-top: clamp(1.6rem, 3vw, 2.8rem);
+  }
+  .frame--media-left.frame--overlap .frame__text {
+    padding-left: clamp(3rem, 9vw, 8.6rem);
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ *  Fotografie con rotazione "a variabile" (così l'hover può raddrizzarle)
+ * ------------------------------------------------------------------ */
+.polaroid-fig {
+  rotate: var(--rot, 0deg);
+  transition:
+    rotate 0.45s var(--ease-brush),
+    scale 0.45s var(--ease-brush);
+  transform-origin: 50% 55%;
+}
+
+/* ------------------------------------------------------------------ *
+ *  THE CUSTOM ARCHIVE — collage editoriale
+ *  Desktop/tablet (≥768px): CSS Grid a 6 colonne, righe "mezza cella".
+ *  Mobile: colonne CSS, le foto grandi occupano tutta la larghezza.
+ * ------------------------------------------------------------------ */
+.archive-wrap {
+  container-type: inline-size;
+}
+.archive-grid {
+  --gap: 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  column-count: 2;
+  column-gap: var(--gap);
+}
+.archive-item {
+  position: relative;
+  break-inside: avoid;
+  margin-bottom: var(--gap);
+}
+.archive-item--feature,
+.archive-item--wide,
+.archive-item--strip,
+.archive-item--note {
+  column-span: all;
+}
+.archive-item--feature {
+  aspect-ratio: 4 / 5;
+}
+.archive-item--wide {
+  aspect-ratio: 5 / 4;
+}
+.archive-item--strip {
+  aspect-ratio: 2 / 1;
+}
+.archive-item--square,
+.archive-item--small {
+  aspect-ratio: 1 / 1;
+}
+.archive-item--tall {
+  aspect-ratio: 3 / 4;
+}
+.archive-item--note {
+  aspect-ratio: auto;
+  padding: 0.6rem 0;
+}
+
+@media (min-width: 48rem) {
+  .archive-grid {
+    --cols: 6;
+    --gap: clamp(16px, 3vw, 46px);
+    display: grid;
+    column-count: auto;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    /* mezza cella: 2 righe + 1 gap = una cella quadrata */
+    grid-auto-rows: calc(((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols) - var(--gap)) / 2);
+    gap: var(--gap);
+    grid-auto-flow: dense;
+  }
+  .archive-item {
+    margin: 0;
+    aspect-ratio: auto !important;
+    padding: 0;
+  }
+  .archive-item--feature {
+    grid-column: span 3;
+    grid-row: span 8;
+  }
+  .archive-item--wide {
+    grid-column: span 3;
+    grid-row: span 4;
+  }
+  .archive-item--square {
+    grid-column: span 2;
+    grid-row: span 4;
+  }
+  .archive-item--tall {
+    grid-column: span 2;
+    grid-row: span 6;
+  }
+  .archive-item--strip {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .archive-item--small {
+    grid-column: span 1;
+    grid-row: span 2;
+  }
+  .archive-item--note {
+    grid-column: span 1;
+    grid-row: span 4;
+  }
+}
+
+.archive-btn {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: 0;
+  text-align: inherit;
+  cursor: zoom-in;
+  position: relative;
+}
+.archive-btn:focus-visible {
+  box-shadow: none;
+  border-radius: 2px;
+}
+.archive-btn:focus-visible .polaroid-fig {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 4px;
+}
+/* hover: ingrandimento lieve, rotazione ridotta, didascalia discreta */
+@media (hover: hover) {
+  .archive-btn:hover .polaroid-fig,
+  .archive-btn:focus-visible .polaroid-fig {
+    rotate: calc(var(--rot, 0deg) * 0.2);
+    scale: 1.045;
+  }
+  .archive-btn:hover,
+  .archive-btn:focus-visible {
+    z-index: 6;
+  }
+}
+.archive-caption {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(10px, 1.4vw, 20px);
+  z-index: 4;
+  max-width: 88%;
+  translate: -50% 6px;
+  padding: 0.18em 0.7em;
+  background: var(--color-paper);
+  font-family: var(--font-note);
+  font-size: clamp(1.05rem, 1.5vw, 1.4rem);
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.3s,
+    translate 0.35s var(--ease-brush);
+}
+@media (hover: hover) {
+  .archive-btn:hover .archive-caption,
+  .archive-btn:focus-visible .archive-caption {
+    opacity: 1;
+    translate: -50% 0;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ *  Lightbox
+ * ------------------------------------------------------------------ */
+.lb-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 2px solid var(--color-paper);
+  border-radius: 999px;
+  background: rgb(9 9 9 / 0.62);
+  color: var(--color-paper);
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    rotate 0.3s var(--ease-brush);
+}
+.lb-icon-btn:hover {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  rotate: -6deg;
+}
+.lb-icon-btn:focus-visible {
+  outline-color: var(--color-yellow);
+  box-shadow: none;
+}
+
+/* Tablet (768–1023): foto a larghezza contenuta, allineata a lato come in un impaginato */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .frame__media {
+    width: min(100%, 34rem);
+    margin-left: auto;
+  }
+  .frame--media-left .frame__media {
+    margin-left: 0;
+    margin-right: auto;
+  }
+  .frame__node {
+    right: 8%;
+  }
+}
+
+
+/* ------------------------------------------------------------------ *
+ *  Le GIF dell'artista (una per sezione, vedi src/data/greeters.ts)
+ *  Stanno nell'angolo in basso a destra della sezione, appoggiate al bordo
+ *  destro dello schermo e al fondo della sezione. La figura è tagliata di
+ *  netto a destra e in basso nel riquadro della GIF, con un piccolo margine
+ *  trasparente: la sposto di poco così il taglio combacia con i bordi.
+ *  Le sezioni che le ospitano (`.has-greeter`) hanno un po' più di spazio
+ *  sotto i contenuti, così la figura non copre mai nulla.
+ * ------------------------------------------------------------------ */
+:root {
+  --greeter-w: clamp(5.6rem, 25vw, 8.5rem);
+}
+@media (min-width: 64rem) {
+  :root {
+    --greeter-w: clamp(9rem, 12vw, 13rem);
+  }
+}
+.has-greeter {
+  /* spazio in più sotto i contenuti: più o meno metà della figura */
+  padding-bottom: calc(var(--greeter-w) * 0.6);
+}
+.greeter {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 3; /* sopra le decorazioni e i contenuti della sezione */
+  width: var(--greeter-w);
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+.greeter--hero {
+  /* sul fondo della hero; se la hero è più alta dello schermo (portatili bassi)
+     sul fondo della prima schermata, così non finisce mai sotto la piega */
+  top: min(
+    calc(100% - var(--greeter-w) * 0.995),
+    calc(100svh - var(--header-h) - var(--greeter-w) * 0.995)
+  );
+  bottom: auto;
+}
+.greeter img {
+  display: block;
+  width: 100%;
+  height: auto;
+  translate: 1.6% 1.4%;
+}
+/* telefoni in orizzontale: lo schermo è troppo basso, non c'è un angolo libero */
+@media (max-height: 30rem) {
+  .greeter {
+    display: none;
+  }
+}
+@media print {
+  .greeter {
+    display: none;
+  }
+}

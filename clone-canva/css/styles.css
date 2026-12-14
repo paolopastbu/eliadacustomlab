@@ -1,0 +1,1830 @@
+/* ==========================================================================
+   Creative Collective — "Creative Portfolio Website in Analogue meets AI Style"
+   Hand-written reproduction of the original page.
+
+   HOW THE LAYOUT WORKS
+   - The design is a 1366 x 768 "stage" per section (.stage).
+   - From 1366px up the stage stays 1366px wide and is centred, while the section
+     background (.band) spans the whole viewport.
+   - Below 1366px the whole stage is scaled down proportionally (--k), exactly as
+     the original does, and the band height follows (768 * k).
+   - Elements that the original pins to an edge or stretches with the viewport
+     (full-bleed textures, the yellow header bar, the left/right decorations) use
+     --extra, the width the viewport has beyond 1366px, multiplied by a factor.
+   ========================================================================== */
+
+/* ---------- fonts ---------- */
+@font-face {
+  font-family: "Open Sauce";
+  src: url("../assets/fonts/open-sauce-regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Open Sauce";
+  src: url("../assets/fonts/open-sauce-bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bristol";
+  src: url("../assets/fonts/bristol-regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- page ---------- */
+html {
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+body {
+  margin: 0;
+  background: #fff;
+}
+
+.page {
+  container-type: inline-size;   /* lets children use cqw = width of the page, scrollbar excluded */
+  width: 100%;
+}
+
+/* ---------- section band (full width) + stage (1366 x 768 design) ---------- */
+.band {
+  position: relative;
+  overflow: hidden;
+  height: min(768px, calc(100cqw * 768 / 1366));
+}
+.band + .band {
+  margin-top: -1px;              /* sections overlap by 1px, like the original */
+}
+
+.stage {
+  /* viewport width beyond the 1366px design width */
+  --extra: max(0px, calc(100cqw - 1366px));
+  /* scale factor: 1 from 1366px up, width / 1366 below */
+  --k: tan(atan2(min(100cqw, 1366px), 1366px));
+
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1366px;
+  height: 768px;
+  margin-left: -683px;
+  transform: scale(var(--k));
+  transform-origin: 50% 0;
+}
+
+/* ---------- building blocks ---------- */
+.el {
+  position: absolute;
+  top: 0;
+  left: 0;                       /* actual position comes from each element's transform: translate() */
+}
+.clip {
+  /* zero-height wrapper at the stage origin; only carries a clip-path */
+}
+
+.pic {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.pic--flip-x {
+  transform: scale(-1, 1);       /* picture mirrored horizontally */
+}
+.pic__crop {
+  position: relative;
+}
+.pic__img {
+  position: absolute;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.icon {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.icon svg,
+.icon__poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.icon__poster {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.shape {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.shape__defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.shape__fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  transform-origin: 0 0;
+}
+.shape__outline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.line {
+  width: 100%;
+  height: 100%;
+}
+.line__svg {
+  position: absolute;
+  display: block;
+  width: 100%;
+  min-width: 1px;
+  height: 100%;
+  min-height: 1px;
+  overflow: visible;
+  stroke: #000;
+  fill: #000;
+}
+
+/* ---------- text ---------- */
+.text {
+  height: 100%;
+  writing-mode: horizontal-tb;
+  text-rendering: geometricprecision;
+}
+.text__in {
+  position: relative;
+  color: #000;
+  tab-size: 4;
+  font-synthesis: none;
+  font-kerning: none;
+  font-feature-settings: "liga" off, "clig" off, "calt" off;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  word-break: normal;
+  overflow-wrap: break-word;
+  white-space: normal;
+  direction: ltr;
+  font-style: normal;
+  font-weight: 400;
+}
+.text--nowrap .text__in {
+  text-wrap: nowrap;
+  overflow-wrap: normal;
+}
+.text p {
+  position: relative;
+  margin: 0;
+  direction: ltr;
+}
+.text a {
+  color: inherit;
+  text-decoration: none;
+}
+.is-bold {
+  font-weight: 700;
+}
+.is-italic {
+  font-style: italic;
+}
+
+/* ---------- type styles ---------- */
+.tx-button {
+  font-family: "Open Sauce", sans-serif;
+  font-size: 13.3335px;
+  line-height: 18px;
+  letter-spacing: 0em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.tx-hero {
+  font-family: "Open Sauce", sans-serif;
+  font-size: 60px;
+  line-height: 54px;
+  letter-spacing: 0em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.tx-logo {
+  font-family: "Bristol", cursive;
+  font-size: 25.3332px;
+  line-height: 23px;
+  letter-spacing: -0.07em;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.tx-title {
+  font-family: "Bristol", cursive;
+  font-size: 66.6667px;
+  line-height: 61px;
+  letter-spacing: -0.07em;
+  text-align: left;
+}
+
+.tx-lead {
+  font-family: "Open Sauce", sans-serif;
+  font-size: 24px;
+  line-height: 33px;
+  letter-spacing: -0.02em;
+  text-align: left;
+}
+
+.tx-title-center {
+  font-family: "Bristol", cursive;
+  font-size: 66.6667px;
+  line-height: 61px;
+  letter-spacing: -0.07em;
+  text-align: center;
+}
+
+.tx-tip {
+  font-family: "Open Sauce", sans-serif;
+  font-size: 16.0001px;
+  line-height: 22px;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.tx-label {
+  font-family: "Open Sauce", sans-serif;
+  font-size: 24px;
+  line-height: 33px;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.tx-body {
+  font-family: "Open Sauce", sans-serif;
+  font-size: 20.0001px;
+  line-height: 28px;
+  letter-spacing: -0.02em;
+  text-align: left;
+}
+
+.tx-title-tight {
+  font-family: "Bristol", cursive;
+  font-size: 66.6667px;
+  line-height: 60px;
+  letter-spacing: -0.07em;
+  text-align: left;
+}
+
+.tx-caption {
+  font-family: "Open Sauce", sans-serif;
+  font-size: 18.6668px;
+  line-height: 22px;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.tx-title-stacked {
+  font-family: "Bristol", cursive;
+  font-size: 66.6667px;
+  line-height: 52px;
+  letter-spacing: -0.07em;
+  text-align: left;
+}
+
+
+/* ==========================================================================
+   SECTIONS
+   ========================================================================== */
+
+
+/* ---------- hero ---------- */
+
+.band--hero {
+  background-color: #ffc103;
+}
+
+.hero-pic-01 {
+  width: calc(1400.51px + 1.02526 * var(--extra));
+  height: calc(1397.96px + 1.023392 * var(--extra));
+  transform: translate(calc(-15.607px + -0.511425 * var(--extra)), calc(-610.536px + -0.728069 * var(--extra)));
+}
+
+.hero-clip-01 {
+  /* keeps decoration inside the section */
+  clip-path: polygon(calc(-0.5 * var(--extra)) 0, calc(1366px + 0.5 * var(--extra)) 0, calc(1366px + 0.5 * var(--extra)) 154.265px, calc(-0.5 * var(--extra)) 154.265px);
+}
+
+.hero-shape-01 {
+  width: calc(1404.31px + 1.02804 * var(--extra));
+  height: 207.125px;
+  transform: translate(calc(-18.324px + -0.513414 * var(--extra)), -52.859px);
+}
+
+.hero-shape-02 {
+  width: calc(1404.31px + 1.02804 * var(--extra));
+  height: 207.125px;
+}
+
+.hero-shape-02__fill {
+  /* plain rectangle: fills its box, whatever the width */
+  width: 100%;
+  height: 100%;
+  background: #ffcf3b;
+}
+
+.hero-pic-02 {
+  width: 59.494px;
+  height: 60.596px;
+  transform: translate(72.199px, 49.098px);
+}
+
+.hero-group-01 {
+  width: 237.621px;
+  height: 52.994px;
+  transform: translate(1051.58px, 52.899px);
+}
+
+.hero-shape-03 {
+  width: 237.621px;
+  height: 52.994px;
+  transform: translate(0, 0);
+}
+
+.hero-shape-03__fill {
+  /* fill clipped by the shape path declared in the <svg> above */
+  clip-path: url("#__id12");
+  background: #fff;
+  width: 1147.89px;
+  height: 256px;
+  transform: scale(0.207006, 0.207006);
+}
+
+.hero-text-01 {
+  width: 225.621px;
+  height: 16px;
+  transform: translate(6px, 18.497px);
+}
+
+.hero-text-01__in {
+  transform: translate(0, -1.333px);
+}
+
+.hero-text-02 {
+  width: 699.669px;
+  height: 180px;
+  transform: translate(333.166px, 362.837px);
+}
+
+.hero-text-02__in {
+  transform: translate(0, 9px);
+}
+
+.hero-pic-03 {
+  width: 342.645px;
+  height: 167.585px;
+  transform: translate(579.908px, 421.244px) rotate(10.1781deg);
+}
+
+.hero-clip-02 {
+  /* keeps decoration inside the section */
+  clip-path: polygon(0 153.265px, 1366px 153.265px, 1366px 156.265px, 0 156.265px);
+}
+
+.hero-line-01 {
+  width: 1366px;
+  height: 2px;
+  transform: translate(-0.002px, 153.765px) rotate(0.0419deg);
+}
+
+.hero-line-02 {
+  width: 1366px;
+  height: 2px;
+}
+
+.hero-clip-03 {
+  /* keeps decoration inside the section */
+  clip-path: polygon(calc(1145.43px + 0.5 * var(--extra)) 237.62px, calc(1366px + 0.5 * var(--extra)) 237.62px, calc(1366px + 0.5 * var(--extra)) 468.053px, calc(1145.43px + 0.5 * var(--extra)) 468.053px);
+}
+
+.hero-pic-04 {
+  width: 265.123px;
+  height: 115.208px;
+  transform: translate(calc(1156.64px + 0.5 * var(--extra)), 295.233px) rotate(29.3711deg);
+}
+
+.hero-pic-05 {
+  width: 265.123px;
+  height: 115.208px;
+}
+
+.hero-clip-04 {
+  /* keeps decoration inside the section */
+  clip-path: polygon(calc(-0.5 * var(--extra)) 442.837px, calc(178.329px + -0.5 * var(--extra)) 442.837px, calc(178.329px + -0.5 * var(--extra)) 695.856px, calc(-0.5 * var(--extra)) 695.856px);
+}
+
+.hero-pic-06 {
+  width: 178.953px;
+  height: 185.357px;
+  transform: translate(calc(-36.725px + -0.5 * var(--extra)), 476.668px) rotate(33.1185deg);
+}
+
+.hero-pic-07 {
+  width: 178.953px;
+  height: 185.357px;
+}
+
+.hero-pic-08 {
+  width: 238.638px;
+  height: 64.731px;
+  transform: translate(345.736px, 122.9px) rotate(-5.7692deg);
+}
+
+.hero-clip-05 {
+  /* keeps decoration inside the section */
+  clip-path: polygon(calc(1012.21px + 0.322906 * var(--extra)) 639.158px, calc(1124.09px + 0.322898 * var(--extra)) 639.158px, calc(1124.09px + 0.322898 * var(--extra)) 768px, calc(1012.21px + 0.322906 * var(--extra)) 768px);
+}
+
+.hero-pic-09 {
+  width: 111.873px;
+  height: 148.266px;
+  transform: translate(calc(1012.21px + 0.322906 * var(--extra)), 639.158px);
+}
+
+.hero-pic-10 {
+  width: 111.873px;
+  height: 148.266px;
+}
+
+.hero-text-03 {
+  width: 151.474px;
+  height: 53.093px;
+  transform: translate(136.339px, 56.8px);
+}
+
+.hero-text-03__in {
+  transform: translate(0, 3.547px);
+}
+
+
+/* ---------- about ---------- */
+
+.band--about {
+  background-color: #c4dc49;
+}
+
+.about-clip-01 {
+  /* keeps decoration inside the section */
+  clip-path: polygon(771.368px 78.094px, 1366px 78.094px, 1366px 689.907px, 771.368px 689.907px);
+}
+
+.about-pic-01 {
+  width: 611.813px;
+  height: 611.813px;
+  transform: translate(771.368px, 78.094px);
+}
+
+.about-pic-02 {
+  width: 611.813px;
+  height: 611.813px;
+}
+
+.about-clip-02 {
+  /* keeps decoration inside the section */
+  clip-path: polygon(0 77.094px, 1366px 77.094px, 1366px 80.094px, 0 80.094px);
+}
+
+.about-line-01 {
+  width: 1366px;
+  height: 2px;
+  transform: translate(0, 77.594px) rotate(0.0419deg);
+}
+
+.about-line-02 {
+  width: 1366px;
+  height: 2px;
+}
+
+.about-clip-03 {
+  /* keeps decoration inside the section */
+  clip-path: polygon(0 686.907px, 1366px 686.907px, 1366px 689.907px, 0 689.907px);
+}
+
+.about-line-03 {
+  width: 1366px;
+  height: 2px;
+  transform: translate(-0.001px, 687.407px) rotate(0.0419deg);
+}
+
+.about-line-04 {
+  width: 1366px;
+  height: 2px;
+}
+
+.about-line-05 {
+  width: 608.813px;
+  height: 2px;
+  transform: translate(466.962px, 382.5px) rotate(-90deg);
+}
+
+.about-shape-01 {
+  width: 55.345px;
+  height: 55.345px;
+  transform: translate(743.696px, 660.234px);
+}
+
+.about-shape-01__fill {
+  /* fill clipped by the shape path declared in the <svg> above */
+  clip-path: url("#__id59");
+  background: #fff;
+  width: 256px;
+  height: 256px;
+  transform: scale(0.21619, 0.21619);
+}
+
+.about-pic-03 {
+  width: 127.515px;
+  height: 111.263px;
+  transform: translate(707.611px, 23.462px);
+}
+
+.about-pic-04 {
+  width: 117.707px;
+  height: 134.034px;
+  transform: translate(684.843px, 466.481px) rotate(12.3192deg);
+}
+
+.about-group-01 {
+  width: 479.937px;
+  height: 269.392px;
+  transform: translate(121.526px, 249.304px);
+}
+
+.about-text-01 {
+  width: 479.937px;
+  height: 79.667px;
+  transform: translate(0, 0);
+}
+
+.about-text-01__in {
+  transform: translate(0, 9.333px);
+}
+
+.about-text-02 {
+  width: 479.937px;
+  height: 160.2px;
+  transform: translate(0, 109.192px);
+}
+
+.about-text-02__in {
+  transform: translate(0, -2.4px);
+}
+
+
+/* ---------- services ---------- */
+
+.band--services {
+  background-color: #005842;
+}
+
+.services-pic-01 {
+  width: calc(1400.51px + 1.02526 * var(--extra));
+  height: calc(1397.96px + 1.023392 * var(--extra));
+  transform: translate(calc(-15.607px + -0.511425 * var(--extra)), calc(-610.536px + -0.728069 * var(--extra)));
+}
+
+.services-shape-01 {
+  width: 60.029px;
+  height: 60.029px;
+  transform: translate(186.366px, 347.698px);
+}
+
+.services-shape-01__fill {
+  /* fill clipped by the shape path declared in the <svg> above */
+  clip-path: url("#__id78");
+  background: #fff;
+  width: 256px;
+  height: 256px;
+  transform: scale(0.234489, 0.234489);
+}
+
+.services-shape-02 {
+  width: 60.029px;
+  height: 60.029px;
+  transform: translate(554.136px, 348.198px);
+}
+
+.services-shape-02__fill {
+  /* fill clipped by the shape path declared in the <svg> above */
+  clip-path: url("#__id82");
+  background: #fff;
+  width: 256px;
+  height: 256px;
+  transform: scale(0.234489, 0.234489);
+}
+
+.services-shape-03 {
+  width: 60.029px;
+  height: 60.029px;
+  transform: translate(186.366px, 501.44px);
+}
+
+.services-shape-03__fill {
+  /* fill clipped by the shape path declared in the <svg> above */
+  clip-path: url("#__id86");
+  background: #fff;
+  width: 256px;
+  height: 256px;
+  transform: scale(0.234489, 0.234489);
+}
+
+.services-shape-04 {
+  width: 60.029px;
+  height: 60.029px;
+  transform: translate(554.136px, 501.94px);
+}
+
+.services-shape-04__fill {
+  /* fill clipped by the shape path declared in the <svg> above */
+  clip-path: url("#__id90");
+  background: #fff;
+  width: 256px;
+  height: 256px;
+  transform: scale(0.234489, 0.234489);
+}
+
+.services-shape-05 {
+  width: 60.029px;
+  height: 60.029px;
+  transform: translate(900.203px, 347.698px);
+}
+
+.services-shape-05__fill {
+  /* fill clipped by the shape path declared in the <svg> above */
+  clip-path: url("#__id94");
+  background: #fff;
+  width: 256px;
+  height: 256px;
+  transform: scale(0.234489, 0.234489);
+}
+
+.services-shape-06 {
+  width: 60.029px;
+  height: 60.029px;
+  transform: translate(900.203px, 501.44px);
+}
+
+.services-shape-06__fill {
+  /* fill clipped by the shape path declared in the <svg> above */
+  clip-path: url("#__id98");
+  background: #fff;
+  width: 256px;
+  height: 256px;
+  transform: scale(0.234489, 0.234489);
+}
+
+.services-clip-01 {
+  /* keeps decoration inside the section */
+  clip-path: polygon(0 77.094px, 1366px 77.094px, 1366px 80.094px, 0 80.094px);
+}
+
+.services-line-01 {
+  width: 1366px;
+  height: 2px;
+  transform: translate(0, 77.594px) rotate(0.0419deg);
+}
+
+.services-line-02 {
+  width: 1366px;
+  height: 2px;
+}
+
+.services-clip-02 {
+  /* keeps decoration inside the section */
+  clip-path: polygon(0 686.907px, 1366px 686.907px, 1366px 689.907px, 0 689.907px);
+}
+
+.services-line-03 {
+  width: 1366px;
+  height: 2px;
+  transform: translate(-0.001px, 687.407px) rotate(0.0419deg);
+}
+
+.services-line-04 {
+  width: 1366px;
+  height: 2px;
+}
+
+.services-pic-02 {
+  width: 45.527px;
+  height: 45.527px;
+  transform: translate(193.617px, 354.948px);
+}
+
+.services-pic-03 {
+  width: 45.527px;
+  height: 45.527px;
+  transform: translate(193.617px, 508.691px);
+}
+
+.services-pic-04 {
+  width: 57.467px;
+  height: 57.467px;
+  transform: translate(901.483px, 348.978px);
+}
+
+.services-pic-05 {
+  width: 38.809px;
+  height: 38.809px;
+  transform: translate(564.746px, 359.307px) rotate(-43.803deg);
+}
+
+.services-pic-06 {
+  width: 44.741px;
+  height: 44.741px;
+  transform: translate(907.847px, 508.584px);
+}
+
+.services-pic-07 {
+  width: 60.029px;
+  height: 60.029px;
+  transform: translate(553.802px, 501.44px);
+}
+
+.services-text-01 {
+  width: 191.898px;
+  height: 28.2px;
+  transform: translate(276.363px, 362.387px);
+}
+
+.services-text-01__in {
+  transform: translate(0, -2.4px);
+}
+
+.services-text-02 {
+  width: 126.266px;
+  height: 28.2px;
+  transform: translate(276.363px, 517.355px);
+}
+
+.services-text-02__in {
+  transform: translate(0, -2.4px);
+}
+
+.services-text-03 {
+  width: 189.435px;
+  height: 28.2px;
+  transform: translate(990.199px, 362.387px);
+}
+
+.services-text-03__in {
+  transform: translate(0, -2.4px);
+}
+
+.services-text-04 {
+  width: 238.914px;
+  height: 28.2px;
+  transform: translate(642.205px, 518.579px);
+}
+
+.services-text-04__in {
+  transform: translate(0, -2.4px);
+}
+
+.services-text-05 {
+  width: 173.453px;
+  height: 28.2px;
+  transform: translate(988.272px, 516.855px);
+}
+
+.services-text-05__in {
+  transform: translate(0, -2.4px);
+}
+
+.services-text-06 {
+  width: 184.711px;
+  height: 28.2px;
+  transform: translate(642.205px, 363.612px);
+}
+
+.services-text-06__in {
+  transform: translate(0, -2.4px);
+}
+
+.services-text-07 {
+  width: 422.482px;
+  height: 79.667px;
+  transform: translate(471.759px, 184.031px);
+}
+
+.services-text-07__in {
+  transform: translate(-2.333px, 9.333px);
+}
+
+
+/* ---------- travel ---------- */
+
+.band--travel {
+  background-color: #fea7ef;
+}
+
+.travel-group-01 {
+  width: 511.11px;
+  height: 768.292px;
+  transform: translate(854.082px, 0);
+}
+
+.travel-clip-01 {
+  /* clips the part of the group that sticks out */
+  clip-path: polygon(0 0, 511.11px 0, 511.11px 768px, 0 768px);
+}
+
+.travel-pic-01 {
+  width: 511.11px;
+  height: 768.292px;
+  transform: translate(0, 0);
+}
+
+.travel-pic-02 {
+  width: 511.11px;
+  height: 768.292px;
+}
+
+.travel-clip-02 {
+  /* keeps decoration inside the section */
+  clip-path: polygon(0 689.2px, 1366px 689.2px, 1366px 768px, 0 768px);
+}
+
+.travel-shape-01 {
+  width: 1366px;
+  height: 79.092px;
+  transform: translate(0, 689.2px);
+}
+
+.travel-shape-02 {
+  width: 1366px;
+  height: 79.092px;
+}
+
+.travel-shape-02__fill {
+  /* plain rectangle: fills its box, whatever the width */
+  width: 100%;
+  height: 100%;
+  background: #fea7ef;
+}
+
+.travel-clip-03 {
+  /* keeps decoration inside the section */
+  clip-path: polygon(0 0, 1366px 0, 1366px 79.092px, 0 79.092px);
+}
+
+.travel-shape-03 {
+  width: 1366px;
+  height: 79.092px;
+  transform: translate(-0.001px, 0);
+}
+
+.travel-shape-04 {
+  width: 1366px;
+  height: 79.092px;
+}
+
+.travel-shape-04__fill {
+  /* plain rectangle: fills its box, whatever the width */
+  width: 100%;
+  height: 100%;
+  background: #fea7ef;
+}
+
+.travel-clip-04 {
+  /* keeps decoration inside the section */
+  clip-path: polygon(0 78.013px, 1366px 78.013px, 1366px 81.013px, 0 81.013px);
+}
+
+.travel-line-01 {
+  width: 1366px;
+  height: 2px;
+  transform: translate(0, 78.513px) rotate(0.0419deg);
+}
+
+.travel-line-02 {
+  width: 1366px;
+  height: 2px;
+}
+
+.travel-clip-05 {
+  /* keeps decoration inside the section */
+  clip-path: polygon(0 688.2px, 1366px 688.2px, 1366px 691.2px, 0 691.2px);
+}
+
+.travel-line-03 {
+  width: 1366px;
+  height: 2px;
+  transform: translate(-0.001px, 688.7px) rotate(0.0419deg);
+}
+
+.travel-line-04 {
+  width: 1366px;
+  height: 2px;
+}
+
+.travel-line-05 {
+  width: 611.109px;
+  height: 2px;
+  transform: translate(548.73px, 382.644px) rotate(-90.0938deg);
+}
+
+.travel-pic-03 {
+  width: 265.123px;
+  height: 115.208px;
+  transform: translate(704.28px, 205.586px) rotate(-147.5deg);
+}
+
+.travel-shape-05 {
+  width: 55.345px;
+  height: 55.345px;
+  transform: translate(827.112px, 48.126px);
+}
+
+.travel-shape-05__fill {
+  /* fill clipped by the shape path declared in the <svg> above */
+  clip-path: url("#__id166");
+  background: #fff;
+  width: 256px;
+  height: 256px;
+  transform: scale(0.21619, 0.21619);
+}
+
+.travel-group-02 {
+  width: 434.312px;
+  height: 78.013px;
+  transform: translate(798.049px, 563.943px);
+}
+
+.travel-shape-06 {
+  width: 434.312px;
+  height: 78.013px;
+  transform: translate(0, 0);
+}
+
+.travel-shape-06__fill {
+  /* fill clipped by the shape path declared in the <svg> above */
+  clip-path: url("#__id171");
+  background: #c4dc49;
+  width: 1425.21px;
+  height: 256px;
+  transform: scale(0.304737, 0.304737);
+}
+
+.travel-text-01 {
+  width: 394.312px;
+  height: 20px;
+  transform: translate(20px, 29.006px);
+}
+
+.travel-text-01__in {
+  transform: translate(-0.16px, -1.6px);
+}
+
+.travel-text-02 {
+  width: 479.648px;
+  height: 140.667px;
+  transform: translate(121.526px, 165.101px);
+}
+
+.travel-text-02__in {
+  transform: translate(0, 9.333px);
+}
+
+.travel-group-03 {
+  width: 408.479px;
+  height: 115.028px;
+  transform: translate(121.526px, 353.219px);
+}
+
+.travel-text-03 {
+  width: 408.479px;
+  height: 28.2px;
+  transform: translate(0, 0);
+}
+
+.travel-text-03__in {
+  transform: translate(0, -2.4px);
+}
+
+.travel-text-04 {
+  width: 408.479px;
+  height: 80px;
+  transform: translate(0, 35.028px);
+}
+
+.travel-text-04__in {
+  transform: translate(0, -2px);
+}
+
+.travel-group-04 {
+  width: 408.479px;
+  height: 87.2px;
+  transform: translate(121.526px, 515.699px);
+}
+
+.travel-text-05 {
+  width: 408.479px;
+  height: 28.2px;
+  transform: translate(0, 0);
+}
+
+.travel-text-05__in {
+  transform: translate(0, -2.4px);
+}
+
+.travel-text-06 {
+  width: 408.479px;
+  height: 52px;
+  transform: translate(0, 35.2px);
+}
+
+.travel-text-06__in {
+  transform: translate(0, -2px);
+}
+
+
+/* ---------- cosmetics ---------- */
+
+.band--cosmetics {
+  background-color: #fff;
+}
+
+.cosmetics-pic-01 {
+  width: calc(1400.51px + 1.02526 * var(--extra));
+  height: calc(1397.96px + 1.023392 * var(--extra));
+  transform: translate(calc(-15.607px + -0.511425 * var(--extra)), calc(-610.536px + -0.728069 * var(--extra)));
+}
+
+.cosmetics-group-01 {
+  width: 512.256px;
+  height: 768px;
+  transform: translate(854.333px, 0);
+}
+
+.cosmetics-clip-01 {
+  /* clips the part of the group that sticks out */
+  clip-path: polygon(0 0, 511.667px 0, 511.667px 768px, 0 768px);
+}
+
+.cosmetics-pic-02 {
+  width: 512.256px;
+  height: 768px;
+  transform: translate(0, 0);
+}
+
+.cosmetics-pic-03 {
+  width: 512.256px;
+  height: 768px;
+}
+
+.cosmetics-clip-02 {
+  /* keeps decoration inside the section */
+  clip-path: polygon(0 0, 1366px 0, 1366px 80.013px, 0 80.013px);
+}
+
+.cosmetics-pic-04 {
+  width: 1400.51px;
+  height: 1397.96px;
+  transform: translate(-17.253px, -1317.95px);
+}
+
+.cosmetics-pic-05 {
+  width: 1400.51px;
+  height: 1397.96px;
+}
+
+.cosmetics-clip-03 {
+  /* keeps decoration inside the section */
+  clip-path: polygon(0 689.2px, 1366px 689.2px, 1366px 768px, 0 768px);
+}
+
+.cosmetics-pic-06 {
+  width: 1400.51px;
+  height: 1397.96px;
+  transform: translate(-0.001px, 689.2px) rotate(-180deg);
+}
+
+.cosmetics-pic-07 {
+  width: 1400.51px;
+  height: 1397.96px;
+}
+
+.cosmetics-pic-08 {
+  width: 167.269px;
+  height: 170.367px;
+  transform: translate(764.063px, 353.029px);
+}
+
+.cosmetics-clip-04 {
+  /* keeps decoration inside the section */
+  clip-path: polygon(0 78.013px, 1366px 78.013px, 1366px 81.013px, 0 81.013px);
+}
+
+.cosmetics-line-01 {
+  width: 1366px;
+  height: 2px;
+  transform: translate(0, 78.513px) rotate(0.0419deg);
+}
+
+.cosmetics-line-02 {
+  width: 1366px;
+  height: 2px;
+}
+
+.cosmetics-clip-05 {
+  /* keeps decoration inside the section */
+  clip-path: polygon(0 688.2px, 1366px 688.2px, 1366px 691.2px, 0 691.2px);
+}
+
+.cosmetics-line-03 {
+  width: 1366px;
+  height: 2px;
+  transform: translate(-0.001px, 688.7px) rotate(0.0419deg);
+}
+
+.cosmetics-line-04 {
+  width: 1366px;
+  height: 2px;
+}
+
+.cosmetics-line-05 {
+  width: 611.107px;
+  height: 2px;
+  transform: translate(549.336px, 382.645px) rotate(-89.9062deg);
+}
+
+.cosmetics-shape-01 {
+  width: 55.345px;
+  height: 55.345px;
+  transform: translate(827.717px, 51.341px);
+}
+
+.cosmetics-shape-01__fill {
+  /* fill clipped by the shape path declared in the <svg> above */
+  clip-path: url("#__id214");
+  background: #fff;
+  width: 256px;
+  height: 256px;
+  transform: scale(0.21619, 0.21619);
+}
+
+.cosmetics-text-01 {
+  width: 479.648px;
+  height: 140.667px;
+  transform: translate(121.526px, 159.431px);
+}
+
+.cosmetics-text-01__in {
+  transform: translate(0, 9.333px);
+}
+
+.cosmetics-group-02 {
+  width: 408.479px;
+  height: 115.028px;
+  transform: translate(121.526px, 350.41px);
+}
+
+.cosmetics-text-02 {
+  width: 408.479px;
+  height: 28.2px;
+  transform: translate(0, 0);
+}
+
+.cosmetics-text-02__in {
+  transform: translate(0, -2.4px);
+}
+
+.cosmetics-text-03 {
+  width: 408.479px;
+  height: 80px;
+  transform: translate(0, 35.028px);
+}
+
+.cosmetics-text-03__in {
+  transform: translate(0, -2px);
+}
+
+.cosmetics-group-03 {
+  width: 408.479px;
+  height: 87.2px;
+  transform: translate(121.526px, 515.749px);
+}
+
+.cosmetics-text-04 {
+  width: 408.479px;
+  height: 28.2px;
+  transform: translate(0, 0);
+}
+
+.cosmetics-text-04__in {
+  transform: translate(0, -2.4px);
+}
+
+.cosmetics-text-05 {
+  width: 408.479px;
+  height: 52px;
+  transform: translate(0, 35.2px);
+}
+
+.cosmetics-text-05__in {
+  transform: translate(0, -2px);
+}
+
+.cosmetics-group-04 {
+  width: 434.312px;
+  height: 78.013px;
+  transform: translate(798.049px, 563.943px);
+}
+
+.cosmetics-shape-02 {
+  width: 434.312px;
+  height: 78.013px;
+  transform: translate(0, 0);
+}
+
+.cosmetics-shape-02__fill {
+  /* fill clipped by the shape path declared in the <svg> above */
+  clip-path: url("#__id226");
+  background: #fea7ef;
+  width: 1425.21px;
+  height: 256px;
+  transform: scale(0.304737, 0.304737);
+}
+
+.cosmetics-text-06 {
+  width: 394.312px;
+  height: 20px;
+  transform: translate(20px, 29.006px);
+}
+
+.cosmetics-text-06__in {
+  transform: translate(-0.16px, -1.6px);
+}
+
+
+/* ---------- mobile ---------- */
+
+.band--mobile {
+  background-color: #ffcf3b;
+}
+
+.mobile-pic-01 {
+  width: 511.019px;
+  height: 768px;
+  transform: translate(854.981px, 0);
+}
+
+.mobile-pic-02 {
+  width: 511.019px;
+  height: 768px;
+  transform: translate(0, 0);
+}
+
+.mobile-clip-01 {
+  /* keeps decoration inside the section */
+  clip-path: polygon(0 689.2px, 1366px 689.2px, 1366px 768px, 0 768px);
+}
+
+.mobile-shape-01 {
+  width: 1366px;
+  height: 79.092px;
+  transform: translate(0, 689.2px);
+}
+
+.mobile-shape-02 {
+  width: 1366px;
+  height: 79.092px;
+}
+
+.mobile-shape-02__fill {
+  /* plain rectangle: fills its box, whatever the width */
+  width: 100%;
+  height: 100%;
+  background: #ffcf3b;
+}
+
+.mobile-clip-02 {
+  /* keeps decoration inside the section */
+  clip-path: polygon(0 0, 1366px 0, 1366px 79.092px, 0 79.092px);
+}
+
+.mobile-shape-03 {
+  width: 1366px;
+  height: 79.092px;
+  transform: translate(-0.001px, 0);
+}
+
+.mobile-shape-04 {
+  width: 1366px;
+  height: 79.092px;
+}
+
+.mobile-shape-04__fill {
+  /* plain rectangle: fills its box, whatever the width */
+  width: 100%;
+  height: 100%;
+  background: #ffcf3b;
+}
+
+.mobile-clip-03 {
+  /* keeps decoration inside the section */
+  clip-path: polygon(0 78.013px, 1366px 78.013px, 1366px 81.013px, 0 81.013px);
+}
+
+.mobile-line-01 {
+  width: 1366px;
+  height: 2px;
+  transform: translate(0, 78.513px) rotate(0.0419deg);
+}
+
+.mobile-line-02 {
+  width: 1366px;
+  height: 2px;
+}
+
+.mobile-clip-04 {
+  /* keeps decoration inside the section */
+  clip-path: polygon(0 688.2px, 1366px 688.2px, 1366px 691.2px, 0 691.2px);
+}
+
+.mobile-line-03 {
+  width: 1366px;
+  height: 2px;
+  transform: translate(-0.001px, 688.7px) rotate(0.0419deg);
+}
+
+.mobile-line-04 {
+  width: 1366px;
+  height: 2px;
+}
+
+.mobile-line-05 {
+  width: 611.107px;
+  height: 2px;
+  transform: translate(548.927px, 383.645px) rotate(-89.9062deg);
+}
+
+.mobile-group-01 {
+  width: 434.312px;
+  height: 78.013px;
+  transform: translate(798.049px, 563.943px);
+}
+
+.mobile-shape-05 {
+  width: 434.312px;
+  height: 78.013px;
+  transform: translate(0, 0);
+}
+
+.mobile-shape-05__fill {
+  /* fill clipped by the shape path declared in the <svg> above */
+  clip-path: url("#__id251");
+  background: #fea7ef;
+  width: 1425.21px;
+  height: 256px;
+  transform: scale(0.304737, 0.304737);
+}
+
+.mobile-text-01 {
+  width: 394.312px;
+  height: 20px;
+  transform: translate(20px, 29.006px);
+}
+
+.mobile-text-01__in {
+  transform: translate(-0.16px, -1.6px);
+}
+
+.mobile-shape-06 {
+  width: 55.345px;
+  height: 55.345px;
+  transform: translate(827.308px, 53.341px);
+}
+
+.mobile-shape-06__fill {
+  /* fill clipped by the shape path declared in the <svg> above */
+  clip-path: url("#__id254");
+  background: #fff;
+  width: 256px;
+  height: 256px;
+  transform: scale(0.21619, 0.21619);
+}
+
+.mobile-pic-03 {
+  width: 116.767px;
+  height: 120.945px;
+  transform: translate(796.597px, 231.124px) rotate(18.3439deg);
+}
+
+.mobile-text-02 {
+  width: 479.648px;
+  height: 140px;
+  transform: translate(121.526px, 164.384px);
+}
+
+.mobile-text-02__in {
+  transform: translate(0, 10px);
+}
+
+.mobile-group-02 {
+  width: 408.479px;
+  height: 115.028px;
+  transform: translate(121.526px, 350.41px);
+}
+
+.mobile-text-03 {
+  width: 408.479px;
+  height: 28.2px;
+  transform: translate(0, 0);
+}
+
+.mobile-text-03__in {
+  transform: translate(0, -2.4px);
+}
+
+.mobile-text-04 {
+  width: 408.479px;
+  height: 80px;
+  transform: translate(0, 35.028px);
+}
+
+.mobile-text-04__in {
+  transform: translate(0, -2px);
+}
+
+.mobile-group-03 {
+  width: 408.479px;
+  height: 87.2px;
+  transform: translate(121.526px, 515.749px);
+}
+
+.mobile-text-05 {
+  width: 408.479px;
+  height: 28.2px;
+  transform: translate(0, 0);
+}
+
+.mobile-text-05__in {
+  transform: translate(0, -2.4px);
+}
+
+.mobile-text-06 {
+  width: 408.479px;
+  height: 52px;
+  transform: translate(0, 35.2px);
+}
+
+.mobile-text-06__in {
+  transform: translate(0, -2px);
+}
+
+
+/* ---------- awards ---------- */
+
+.band--awards {
+  background-color: #005842;
+}
+
+.awards-pic-01 {
+  width: calc(1400.51px + 1.02526 * var(--extra));
+  height: calc(1397.96px + 1.023392 * var(--extra));
+  transform: translate(calc(-15.607px + -0.511425 * var(--extra)), calc(-610.536px + -0.728069 * var(--extra)));
+}
+
+.awards-text-01 {
+  width: 127.863px;
+  height: 44px;
+  transform: translate(725.194px, 544.869px);
+}
+
+.awards-text-01__in {
+  transform: translate(-0.187px, 0);
+}
+
+.awards-text-02 {
+  width: 137.023px;
+  height: 44px;
+  transform: translate(1003.66px, 544.869px);
+}
+
+.awards-text-02__in {
+  transform: translate(-0.187px, 0);
+}
+
+.awards-pic-02 {
+  width: 120.508px;
+  height: 120.508px;
+  transform: translate(611.442px, 180.344px);
+}
+
+.awards-pic-03 {
+  width: 100.98px;
+  height: 100.98px;
+  transform: translate(738.635px, 421.192px);
+}
+
+.awards-pic-04 {
+  width: 120.508px;
+  height: 120.508px;
+  transform: translate(1148.64px, 183.898px);
+}
+
+.awards-pic-05 {
+  width: 80.204px;
+  height: 80.204px;
+  transform: translate(900.378px, 204.05px) rotate(-43.803deg);
+}
+
+.awards-pic-06 {
+  width: 139.925px;
+  height: 139.925px;
+  transform: translate(1002.21px, 404.945px);
+}
+
+.awards-text-03 {
+  width: 225.063px;
+  height: 131.333px;
+  transform: translate(111.637px, 318.94px);
+}
+
+.awards-text-03__in {
+  transform: translate(0, 13.667px);
+}
+
+.awards-text-04 {
+  width: 171.728px;
+  height: 44px;
+  transform: translate(585.832px, 323.529px);
+}
+
+.awards-text-04__in {
+  transform: translate(-0.187px, 0);
+}
+
+.awards-text-05 {
+  width: 194.847px;
+  height: 44px;
+  transform: translate(843.057px, 323.529px);
+}
+
+.awards-text-05__in {
+  transform: translate(-0.187px, 0);
+}
+
+.awards-text-06 {
+  width: 156.437px;
+  height: 44px;
+  transform: translate(1130.68px, 323.529px);
+}
+
+.awards-text-06__in {
+  transform: translate(-0.187px, 0);
+}
+
+.awards-clip-01 {
+  /* keeps decoration inside the section */
+  clip-path: polygon(0 78.013px, 1366px 78.013px, 1366px 81.013px, 0 81.013px);
+}
+
+.awards-line-01 {
+  width: 1366px;
+  height: 2px;
+  transform: translate(0, 78.513px) rotate(0.0419deg);
+}
+
+.awards-line-02 {
+  width: 1366px;
+  height: 2px;
+}
+
+.awards-clip-02 {
+  /* keeps decoration inside the section */
+  clip-path: polygon(0 688.2px, 1366px 688.2px, 1366px 691.2px, 0 691.2px);
+}
+
+.awards-line-03 {
+  width: 1366px;
+  height: 2px;
+  transform: translate(-0.001px, 688.7px) rotate(0.0419deg);
+}
+
+.awards-line-04 {
+  width: 1366px;
+  height: 2px;
+}
+
+.awards-line-05 {
+  width: 611.107px;
+  height: 2px;
+  transform: translate(198.331px, 381.355px) rotate(-89.9062deg);
+}
+
+.awards-shape-01 {
+  width: 55.345px;
+  height: 55.345px;
+  transform: translate(476.712px, 49.129px);
+}
+
+.awards-shape-01__fill {
+  /* fill clipped by the shape path declared in the <svg> above */
+  clip-path: url("#__id311");
+  background: #fff;
+  width: 256px;
+  height: 256px;
+  transform: scale(0.21619, 0.21619);
+}
+
+.awards-pic-07 {
+  width: 198.832px;
+  height: 86.401px;
+  transform: translate(403.968px, 501.591px) rotate(-147.5deg);
+}
+
+
+/* ---------- contact ---------- */
+
+.band--contact {
+  background-color: #c4dc49;
+}
+
+.contact-pic-01 {
+  width: 53.814px;
+  height: 53.814px;
+  transform: translate(169.107px, 558.28px);
+}
+
+.contact-group-01 {
+  width: 53.214px;
+  height: 53.814px;
+  transform: translate(101.526px, 558.28px);
+}
+
+.contact-shape-01 {
+  width: 53.214px;
+  height: 53.814px;
+  transform: translate(0, 0);
+}
+
+.contact-shape-01__fill {
+  /* fill clipped by the shape path declared in the <svg> above */
+  clip-path: url("#__id324");
+  background: #000;
+  width: 256px;
+  height: 258.888px;
+  transform: scale(0.207866, 0.207866);
+}
+
+.contact-pic-02 {
+  width: 20.096px;
+  height: 42.553px;
+  transform: translate(21.269px, 11.261px);
+}
+
+.contact-clip-01 {
+  /* keeps decoration inside the section */
+  clip-path: polygon(771.368px 79.094px, 1366px 79.094px, 1366px 687.907px, 771.368px 687.907px);
+}
+
+.contact-pic-03 {
+  width: 608.813px;
+  height: 608.813px;
+  transform: translate(771.368px, 79.094px);
+}
+
+.contact-pic-04 {
+  width: 608.813px;
+  height: 608.813px;
+}
+
+.contact-clip-02 {
+  /* keeps decoration inside the section */
+  clip-path: polygon(0 77.094px, 1366px 77.094px, 1366px 80.094px, 0 80.094px);
+}
+
+.contact-line-01 {
+  width: 1366px;
+  height: 2px;
+  transform: translate(0, 77.594px) rotate(0.0419deg);
+}
+
+.contact-line-02 {
+  width: 1366px;
+  height: 2px;
+}
+
+.contact-clip-03 {
+  /* keeps decoration inside the section */
+  clip-path: polygon(0 686.907px, 1366px 686.907px, 1366px 689.907px, 0 689.907px);
+}
+
+.contact-line-03 {
+  width: 1366px;
+  height: 2px;
+  transform: translate(-0.001px, 687.407px) rotate(0.0419deg);
+}
+
+.contact-line-04 {
+  width: 1366px;
+  height: 2px;
+}
+
+.contact-line-05 {
+  width: 608.813px;
+  height: 2px;
+  transform: translate(466.962px, 382.5px) rotate(-90deg);
+}
+
+.contact-shape-02 {
+  width: 55.345px;
+  height: 55.345px;
+  transform: translate(743.696px, 660.234px);
+}
+
+.contact-shape-02__fill {
+  /* fill clipped by the shape path declared in the <svg> above */
+  clip-path: url("#__id346");
+  background: #fff;
+  width: 256px;
+  height: 256px;
+  transform: scale(0.21619, 0.21619);
+}
+
+.contact-pic-05 {
+  width: 127.515px;
+  height: 111.263px;
+  transform: translate(707.611px, 23.462px);
+}
+
+.contact-group-02 {
+  width: 459.016px;
+  height: 169.967px;
+  transform: translate(101.526px, 316.825px);
+}
+
+.contact-text-01 {
+  width: 459.016px;
+  height: 28.2px;
+  transform: translate(0, 0);
+}
+
+.contact-text-01__in {
+  transform: translate(0, -2.4px);
+}
+
+.contact-text-02 {
+  width: 459.016px;
+  height: 61.2px;
+  transform: translate(0, 108.767px);
+}
+
+.contact-text-02__in {
+  transform: translate(0, -2.4px);
+}
+
+.contact-text-03 {
+  width: 459.016px;
+  height: 28.2px;
+  transform: translate(0, 51.268px);
+}
+
+.contact-text-03__in {
+  transform: translate(0, -2.4px);
+}
+
+.contact-text-04 {
+  width: 323.165px;
+  height: 131.333px;
+  transform: translate(101.526px, 160.248px);
+}
+
+.contact-text-04__in {
+  transform: translate(0, 13.667px);
+}

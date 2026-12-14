@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+    <title>%SEO_TITLE%</title>
+    <meta
+      name="description"
+      content="%SEO_DESCRIPTION%"
+    />
+    <meta name="theme-color" content="#ffcf3b" />
+    <link rel="canonical" href="%SITE_URL%/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="%SEO_LOCALE%" />
+    <meta property="og:site_name" content="%BRAND_NAME%" />
+    <meta property="og:title" content="%SEO_TITLE%" />
+    <meta
+      property="og:description"
+      content="%SEO_DESCRIPTION%"
+    />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <meta property="og:image" content="%SITE_URL%/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="%SEO_OG_ALT%" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="%SEO_TITLE%" />
+    <meta
+      name="twitter:description"
+      content="%SEO_DESCRIPTION%"
+    />
+    <meta name="twitter:image" content="%SITE_URL%/og-image.png" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Evita il lampo bianco prima del CSS -->
+    <style>
+      html {
+        background: #ffcf3b;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="font-family: sans-serif; padding: 2rem; max-width: 36rem">
+        %BRAND_NAME% &mdash; sneakers custom dipinte a mano. Per vedere il sito serve JavaScript attivo.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

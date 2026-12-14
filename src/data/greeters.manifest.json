@@ -1,0 +1,65 @@
+{
+  "hero": {
+    "width": 369,
+    "height": 367,
+    "webp": "/images/_static/greeters/hero.webp",
+    "still": "/images/_static/greeters/hero-still.webp",
+    "stillFrame": 8
+  },
+  "about": {
+    "width": 365,
+    "height": 362,
+    "webp": "/images/_static/greeters/about.webp",
+    "still": "/images/_static/greeters/about-still.webp",
+    "stillFrame": 7
+  },
+  "process": {
+    "width": 362,
+    "height": 362,
+    "webp": "/images/_static/greeters/process.webp",
+    "still": "/images/_static/greeters/process-still.webp",
+    "stillFrame": 8
+  },
+  "project-1": {
+    "width": 362,
+    "height": 362,
+    "webp": "/images/_static/greeters/project-1.webp",
+    "still": "/images/_static/greeters/project-1-still.webp",
+    "stillFrame": 7
+  },
+  "project-2": {
+    "width": 370,
+    "height": 362,
+    "webp": "/images/_static/greeters/project-2.webp",
+    "still": "/images/_static/greeters/project-2-still.webp",
+    "stillFrame": 7
+  },
+  "project-3": {
+    "width": 361,
+    "height": 362,
+    "webp": "/images/_static/greeters/project-3.webp",
+    "still": "/images/_static/greeters/project-3-still.webp",
+    "stillFrame": 7
+  },
+  "archive": {
+    "width": 364,
+    "height": 370,
+    "webp": "/images/_static/greeters/archive.webp",
+    "still": "/images/_static/greeters/archive-still.webp",
+    "stillFrame": 11
+  },
+  "scenes": {
+    "width": 369,
+    "height": 362,
+    "webp": "/images/_static/greeters/scenes.webp",
+    "still": "/images/_static/greeters/scenes-still.webp",
+    "stillFrame": 9
+  },
+  "contact": {
+    "width": 361,
+    "height": 362,
+    "webp": "/images/_static/greeters/contact.webp",
+    "still": "/images/_static/greeters/contact-still.webp",
+    "stillFrame": 6
+  }
+}
