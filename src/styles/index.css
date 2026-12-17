@@ -305,13 +305,12 @@
     box-shadow: 4px 4px 0 0 var(--color-pink);
   }
 
-  /* pulsanti dei social: pillola bianca con il logo ufficiale (glifo monocolore) davanti al nome */
+  /* pulsanti dei social ("Contattami su Instagram"): pillola nera con il logo ufficiale (glifo monocolore) davanti al testo */
   .btn-pill--social {
-    padding: 0.85em 1.5em;
-  }
-  .btn-pill--social:hover,
-  .btn-pill--social:focus-visible {
-    box-shadow: 4px 4px 0 0 var(--color-pink);
+    padding: 1.1em 1.7em;
+    font-size: 0.95rem;
+    text-align: center;
+    line-height: 1.15;
   }
   .btn-social-icon {
     width: 1.35em;

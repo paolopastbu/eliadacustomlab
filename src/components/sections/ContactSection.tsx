@@ -1,10 +1,9 @@
-import { useState } from 'react'
 import { copy } from '../../data/copy'
 import {
   activeChannels,
+  channelCta,
   channelDisplay,
   channelHref,
-  getPrimaryChannel,
 } from '../../data/contacts'
 import { BrushStroke } from '../decorations/BrushStroke'
 import { HandDrawnFlower } from '../decorations/HandDrawnFlower'
@@ -25,11 +24,9 @@ import { splats } from '../../data/splats'
 export function ContactSection() {
   const c = copy.contact
   const photos = { main: c.photo, small: c.photoSecondary }
-  const primary = getPrimaryChannel()
-  const [hint, setHint] = useState(false)
   // Instagram e TikTok hanno il loro pulsante con il logo; gli altri canali (se compilati) restano link di testo
   const socials = activeChannels.filter((ch) => isSocialKind(ch.kind))
-  const others = activeChannels.filter((ch) => ch !== primary && !isSocialKind(ch.kind))
+  const others = activeChannels.filter((ch) => !isSocialKind(ch.kind))
 
   return (
     <section id={c.id} tabIndex={-1} aria-labelledby="contact-title" className="section has-greeter bg-lime outline-none">
@@ -61,24 +58,8 @@ export function ContactSection() {
               </div>
 
               <Reveal delay={0.2} className="mt-9">
-                {primary ? (
-                  <a
-                    className="btn-pill btn-pill--ink"
-                    href={channelHref(primary)}
-                    {...(primary.kind === 'email' ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
-                  >
-                    {c.cta}
-                    <ArrowGlyph />
-                  </a>
-                ) : (
-                  <button type="button" className="btn-pill btn-pill--ink" aria-disabled="true" onClick={() => setHint(true)}>
-                    {c.cta}
-                    <ArrowGlyph />
-                  </button>
-                )}
-
-                {!primary && hint && (
-                  <p role="status" className="type-note mt-4 text-[1.4rem]">
+                {activeChannels.length === 0 && (
+                  <p className="type-note text-[1.4rem]">
                     {import.meta.env.DEV
                       ? 'Nessun contatto configurato: compila src/data/contacts.ts.'
                       : 'I miei contatti arrivano a breve.'}
@@ -86,18 +67,18 @@ export function ContactSection() {
                 )}
 
                 {socials.length > 0 && (
-                  <ul className="mt-6 flex list-none flex-wrap gap-3 p-0">
+                  <ul className="flex list-none flex-col items-start gap-3.5 p-0">
                     {socials.map((ch) => (
-                      <li key={ch.kind}>
+                      <li key={ch.kind} className="max-w-full">
                         <a
-                          className="btn-pill btn-pill--social"
+                          className="btn-pill btn-pill--ink btn-pill--social"
                           href={channelHref(ch)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          aria-label={`${ch.label} ${channelDisplay(ch)} (si apre in una nuova scheda)`}
+                          aria-label={`${channelCta(ch)}, ${channelDisplay(ch)} (si apre in una nuova scheda)`}
                         >
                           {isSocialKind(ch.kind) && <SocialIcon kind={ch.kind} className="btn-social-icon" />}
-                          {ch.label}
+                          {channelCta(ch)}
                         </a>
                       </li>
                     ))}
@@ -171,13 +152,5 @@ export function ContactSection() {
       </div>
       <ArtistGreeter slot="contact" />
     </section>
-  )
-}
-
-function ArrowGlyph() {
-  return (
-    <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M1.5 7.4c5 .5 10 .1 18.2-.4M14.2 1.8l5.7 5.3-5.1 5.3" />
-    </svg>
   )
 }

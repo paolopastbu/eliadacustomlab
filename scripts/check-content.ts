@@ -9,7 +9,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { brand } from '../src/data/brand.ts'
-import { contactChannels, primaryChannel } from '../src/data/contacts.ts'
+import { contactChannels } from '../src/data/contacts.ts'
 import { copy } from '../src/data/copy.ts'
 import { galleryGroups } from '../src/data/gallery.ts'
 import { greeters, greetersEnabled } from '../src/data/greeters.ts'
@@ -93,9 +93,7 @@ for (const [slot, g] of Object.entries(greeters)) {
 /* ---------- Contatti ---------- */
 const active = contactChannels.filter((c) => c.value.trim() !== '')
 if (active.length === 0) {
-  add('todo', 'Contatti', 'Nessun canale configurato: il pulsante "Raccontami la tua idea" non porta da nessuna parte. Compila src/data/contacts.ts.')
-} else if (primaryChannel && !active.some((c) => c.kind === primaryChannel)) {
-  add('error', 'Contatti', `primaryChannel è "${primaryChannel}" ma quel canale non è compilato.`)
+  add('todo', 'Contatti', 'Nessun canale configurato: la sezione contatti non ha pulsanti. Compila src/data/contacts.ts.')
 }
 
 /* ---------- URL del sito ---------- */

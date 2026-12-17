@@ -2,10 +2,9 @@
  * Canali di contatto.
  *
  * Inserisci SOLO i canali realmente attivi (lascia `value: ''` per quelli che
- * non usi: non vengono mostrati). Il pulsante "Raccontami la tua idea" apre il
- * canale indicato in `primaryChannel` (se vuoto, il primo canale compilato).
- * Instagram e TikTok compaiono anche come due pulsanti con il loro logo, in fondo
- * alla sezione contatti; WhatsApp ed email, se li compili, come link di testo.
+ * non usi: non vengono mostrati). Instagram e TikTok compaiono come due pulsanti
+ * con il loro logo ("Contattami su Instagram", "Contattami su TikTok") nella sezione
+ * contatti; WhatsApp ed email, se li compili, come link di testo sotto i pulsanti.
  *
  * Al momento sono attivi solo Instagram e TikTok. WhatsApp ed email: da compilare
  * solo se l'artista li vuole pubblicare.
@@ -32,9 +31,6 @@ export const contactChannels: ContactChannel[] = [
   { kind: 'email', label: 'Email', value: '', prefill: 'Una custom per me' },
 ]
 
-/** Canale aperto dal pulsante principale. '' = il primo canale compilato. */
-export const primaryChannel: ContactKind | '' = ''
-
 export function channelHref(c: ContactChannel): string {
   const v = c.value.trim().replace(/^@/, '')
   switch (c.kind) {
@@ -60,6 +56,7 @@ export function channelDisplay(c: ContactChannel): string {
 
 export const activeChannels = contactChannels.filter((c) => c.value.trim() !== '')
 
-export function getPrimaryChannel(): ContactChannel | undefined {
-  return activeChannels.find((c) => c.kind === primaryChannel) ?? activeChannels[0]
+/** Testo del pulsante: "Contattami su Instagram", "Contattami su TikTok"… */
+export function channelCta(c: ContactChannel): string {
+  return c.kind === 'email' ? 'Scrivimi una email' : `Contattami su ${c.label}`
 }

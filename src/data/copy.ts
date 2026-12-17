@@ -64,7 +64,6 @@ export const copy = {
       'Hai in mente un personaggio, un disegno, dei colori o semplicemente qualcosa che ti piace?',
       'Raccontami la tua idea. Vediamo cosa possiamo creare insieme.',
     ],
-    cta: 'Raccontami la tua idea',
     /** Foto della colonna destra. ⚠️ placeholder: sostituire con una sneaker reale o un collage. */
     photo: {
       src: '/images/hero/contact-sneaker.svg',

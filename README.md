@@ -224,12 +224,10 @@ Apri `src/data/contacts.ts` e compila **solo i canali che esistono davvero**; qu
 
 Ora sono compilati **Instagram** e **TikTok** (`eliada.customlab`); WhatsApp ed email sono vuoti e non compaiono.
 
-In fondo alla sezione contatti ci sono **due pulsanti, Instagram e TikTok**, ognuno con il suo logo ufficiale (`src/components/ui/SocialIcon.tsx`:
+Nella sezione contatti ci sono **due pulsanti, "Contattami su Instagram" e "Contattami su TikTok"**, ognuno con il suo logo ufficiale (`src/components/ui/SocialIcon.tsx`:
 glifo monocolore dalla raccolta Simple Icons, CC0; i marchi restano dei loro proprietari). Se compili anche WhatsApp o l'email, compaiono come link di testo sotto i pulsanti.
-
-Il pulsante **"Raccontami la tua idea"** apre il canale indicato in `primaryChannel` (se lasci `''`, il primo canale compilato: ora Instagram).
-Instagram, WhatsApp e TikTok si aprono in una nuova scheda, l'email apre il programma di posta.
-Finché non c'è nessun contatto, il pulsante mostra ai visitatori "I miei contatti arrivano a breve." (in sviluppo mostra invece un promemoria per te).
+Tutti i canali si aprono in una nuova scheda, tranne l'email che apre il programma di posta.
+Finché non c'è nessun contatto, la sezione mostra ai visitatori "I miei contatti arrivano a breve." (in sviluppo mostra invece un promemoria per te).
 Il pulsante **"Creiamo insieme"** nell'header scorre fluido fino alla sezione contatti.
 
 ## Pubblicare il sito
@@ -313,7 +311,7 @@ Non ho usato foto di stock né immagini generate: dove mancava una foto dell'art
 
 ### Informazioni mancanti
 
-- [ ] **Contatti:** nessun canale è configurato → il pulsante "Raccontami la tua idea" non porta ancora da nessuna parte.
+- [x] **Contatti:** Instagram e TikTok configurati. WhatsApp ed email: solo se l'artista li vuole pubblicare.
 - [ ] **URL del sito:** `VITE_SITE_URL` è un esempio (`https://www.example.com`); serve il dominio vero per canonical, sitemap e anteprime social.
 - [ ] **Colori:** confermare se tenere i valori campionati o passare a quelli indicativi del brief (tabella sopra).
 
