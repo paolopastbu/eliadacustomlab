@@ -3,12 +3,15 @@ import { BrushStroke } from '../decorations/BrushStroke'
 import { Doodle } from '../decorations/Doodle'
 import { PaperTexture } from '../decorations/PaperTexture'
 import { Reveal } from '../ui/Reveal'
+import { PaintSplats } from '../decorations/PaintSplats'
+import { splats } from '../../data/splats'
 
 /** Firma finale: la chiusura del sito è una riga scritta a mano. */
 export function Footer() {
   return (
     <footer className="section bg-lime">
       <PaperTexture grain={null} mottle={0.06} />
+      <PaintSplats items={splats.footer} />
       <div className="section-inner pb-12 pt-6 text-center md:pb-16">
         <Reveal>
           <p className="type-hand relative mx-auto inline-block max-w-[22ch] text-[clamp(2rem,6.4vw,4rem)] md:max-w-none">

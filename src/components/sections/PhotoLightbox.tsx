@@ -1,7 +1,7 @@
 import * as Dialog from '@radix-ui/react-dialog'
 import { AnimatePresence, motion, type PanInfo, type Variants } from 'motion/react'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { galleryCategories, type GalleryPhoto } from '../../data/gallery'
+import { galleryLabel, type GalleryPhoto } from '../../data/gallery'
 import { projects } from '../../data/projects'
 import { asset, responsiveSources } from '../../lib/assets'
 import { cn } from '../../lib/cn'
@@ -27,7 +27,6 @@ interface Props {
   origin?: LightboxOrigin | null
 }
 
-const label = (id: string) => galleryCategories.find((c) => c.id === id)?.label ?? ''
 const projectName = (id?: string) => projects.find((p) => p.id === id)?.name
 
 /**
@@ -205,7 +204,7 @@ export function PhotoLightbox({ photos, index, onIndexChange, origin }: Props) {
 
   const backdrop = BACKDROPS[shown % BACKDROPS.length]
   const rest = restRotation(current.id)
-  const meta = [label(current.category), projectName(current.project)].filter(Boolean).join('  ·  ')
+  const meta = [galleryLabel(current.category), projectName(current.project)].filter(Boolean).join('  ·  ')
   const hasCaption = Boolean(current.title || current.description || meta)
   // altezza (in rem) che la didascalia sottrae alla foto: stima in base a cosa c'è da scrivere
   const capRem = hasCaption ? 1.6 + (current.title ? 3.4 : 0) + (current.description ? 5.4 : 0) + (meta ? 2 : 0) : 0

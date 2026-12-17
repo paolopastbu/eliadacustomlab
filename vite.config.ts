@@ -1,6 +1,7 @@
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { spawn } from 'node:child_process'
 import { existsSync, readdirSync, rmSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { brand } from './src/data/brand.ts'
@@ -69,10 +70,53 @@ export default defineConfig(({ mode }) => {
   const base = env.VITE_BASE || '/'
   return {
     base,
-    plugins: [react(), tailwindcss(), seoPlugin(siteUrl), baseTokens(base), pruneGifs()],
+    plugins: [react(), tailwindcss(), seoPlugin(siteUrl), baseTokens(base), pruneGifs(), autoOptimizeImages()],
     build: { target: 'es2022', sourcemap: false, cssCodeSplit: false },
   }
 })
+
+/**
+ * Solo con `npm run dev`: ottimizza le foto all'avvio e ogni volta che ne aggiungi o sostituisci una
+ * (in `photos-originali/` o in `public/images/`), poi ricarica la pagina. È lo stesso lavoro di
+ * `npm run images:optimize`: così non serve ricordarsi di lanciarlo a mano.
+ */
+function autoOptimizeImages(): Plugin {
+  const root = process.cwd()
+  const isPhoto = (f: string) =>
+    /\.(jpe?g|png|webp|tiff?|avif)$/i.test(f) && !/[\\/](_opt|_static|node_modules)[\\/]/.test(f)
+  return {
+    name: 'awas-auto-optimize-images',
+    apply: 'serve',
+    configureServer(server) {
+      let timer: ReturnType<typeof setTimeout> | undefined
+      let running = false
+      let again = false
+      const run = (reload: boolean) => {
+        if (running) {
+          again = true
+          return
+        }
+        running = true
+        const child = spawn(process.execPath, ['scripts/optimize-images.mjs'], { cwd: root, stdio: 'inherit' })
+        child.on('close', () => {
+          running = false
+          if (reload) server.ws.send({ type: 'full-reload' })
+          if (again) {
+            again = false
+            run(true)
+          }
+        })
+      }
+      run(false)
+      server.watcher.add([join(root, 'photos-originali'), join(root, 'public/images')])
+      server.watcher.on('all', (_event, file) => {
+        if (!isPhoto(file)) return
+        clearTimeout(timer)
+        timer = setTimeout(() => run(true), 700)
+      })
+    },
+  }
+}
 
 /** Sostituisce %BASE% (usato nei preload) con la base di pubblicazione. */
 function baseTokens(base: string): Plugin {

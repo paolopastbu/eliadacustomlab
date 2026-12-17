@@ -36,3 +36,9 @@ export function responsiveSources(src: string) {
     avif: set('avif'),
   }
 }
+
+/** Proporzioni (larghezza / altezza) di una foto ottimizzata; `undefined` se non è nel manifest (segnaposto SVG, foto non ancora ottimizzata). */
+export function imageAspect(src: string): number | undefined {
+  const entry = manifest[src]
+  return entry ? entry.width / entry.height : undefined
+}

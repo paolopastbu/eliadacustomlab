@@ -21,6 +21,7 @@ export function PaintBlot({ tone = 'pink', r = 50, seed = 9, splatter = 6, class
   return (
     <svg
       aria-hidden="true"
+      data-blot=""
       viewBox={`${-pad} ${-pad} ${size + pad * 2} ${size + pad * 2}`}
       className={className}
       style={{ overflow: 'visible', filter: 'url(#awas-rough)', ...style }}

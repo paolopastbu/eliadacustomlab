@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1500" width="960" height="1500">
+  <title>Segnaposto: BAMBINI 02 (foto da sostituire)</title>
+  <defs>
+    <pattern id="p" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="26" height="26" fill="#ffe28a"/>
+      <rect width="3" height="26" fill="rgba(9,9,9,0.07)"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="1500" fill="url(#p)"/>
+  <rect x="33.6" y="33.6" width="892.8" height="1432.8" fill="none" stroke="#090909" stroke-width="3.84" stroke-dasharray="19.2 15.36" opacity=".55"/>
+  <g transform="translate(259.2 476.20799999999997) scale(6.9)" fill="none" stroke="#090909" stroke-linecap="round" stroke-linejoin="round" opacity=".78">
+    <path d="M31.6 7.9L46.7 53.7L8.9 25.7L55.3 24.7L17.4 53.2L32.2 8.1" stroke-width="2.1"/>
+    <path d="M54.8 6.7L58.8 3.4" stroke-width="1.3"/>
+    <path d="M7.8 7.8L5 3.7" stroke-width="1.3"/>
+    <path d="M58.1 45.6L62.1 48.1" stroke-width="1.3"/>
+    <path d="M4.2 50.3L8.4 48.8" stroke-width="1.3"/>
+  </g>
+  <g font-family="'Courier New', Courier, monospace" text-anchor="middle" fill="#090909">
+    <text x="480" y="1080.792" font-size="38" font-weight="700" letter-spacing="2">BAMBINI 02</text>
+    <text x="480" y="1133.992" font-size="27" opacity=".75">verticale 2:3</text>
+  </g>
+  <g transform="translate(480 90.6)" font-family="'Courier New', Courier, monospace" text-anchor="middle">
+    <text font-size="24" font-weight="700" fill="#090909" letter-spacing="1.5">FOTO DA SOSTITUIRE</text>
+  </g>
+  <text x="480" y="1442.4" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="21" fill="#090909" opacity=".6">bambini-02.svg · 960×1500</text>
+</svg>

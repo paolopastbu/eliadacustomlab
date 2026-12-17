@@ -12,18 +12,18 @@ export const copy = {
       'Tra schizzi, colori e pennelli, trasformo le tue idee in sneakers personalizzate, dipingendo a mano ogni dettaglio.',
       'Ogni paio richiede tempo, pazienza e un pizzico di fantasia. Ed è proprio questa la parte che amo di più.',
     ],
-    /** Fotografie: ⚠️ placeholder, sostituire con foto reali dell'artista al lavoro. */
+    /** Fotografie dell'artista (vere). */
     photo: {
-      src: '/images/artist/artist-at-work.svg',
-      alt: "L'artista mentre dipinge una sneaker",
-      placeholder: true,
+      src: '/images/artist/artist-at-work.jpeg',
+      alt: 'Giacca di jeans dipinta a mano sul retro con un cielo stellato a vortici, accanto a un piatto con i colori e alcuni flaconi di vernice',
+      placeholder: false,
       note: 'Hand-painted',
     },
     photoSecondary: {
-      src: '/images/artist/artist-brushes.svg',
-      alt: 'Pennelli e colori sul tavolo di lavoro',
-      placeholder: true,
-      caption: 'Pennelli e colori',
+      src: '/images/artist/artist-brushes.jpeg',
+      alt: 'Flaconi di colori acrilici di molte tinte, con campioni di colore, disposti su un tavolo bianco',
+      placeholder: false,
+      caption: 'I miei colori',
     },
   },
 
@@ -45,8 +45,6 @@ export const copy = {
     id: 'archive',
     title: 'The custom archive.',
     subtitle: "Un po' di colore, un po' di me.",
-    /** Piccola tessera-appunto nella composizione (non è una foto). */
-    note: 'One brushstroke at a time.',
   },
 
   scenes: {

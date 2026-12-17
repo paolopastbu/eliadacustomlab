@@ -5,7 +5,6 @@ import { useMotionOk } from '../../hooks/useMotionOk'
 import { BrushStroke } from '../decorations/BrushStroke'
 import { HandArrow } from '../decorations/HandArrow'
 import { HandDrawnCircle } from '../decorations/HandDrawnCircle'
-import { HandDrawnFlower } from '../decorations/HandDrawnFlower'
 import { HandStar } from '../decorations/HandStar'
 import { MaskingTape } from '../decorations/MaskingTape'
 import { PaperTexture } from '../decorations/PaperTexture'
@@ -37,11 +36,11 @@ export function HeroSection() {
       </Pop>
 
       {/* decorazioni */}
-      <Pop className="absolute -left-[16vw] bottom-[6%] z-[1] w-[44vw] max-w-[260px] md:-left-[3vw] md:bottom-[12%] md:w-[19vw]" delay={0.5}>
-        <HandDrawnFlower variant="bloom" seed={21} tone="lime" className="w-full" />
+      <Pop className="absolute -left-[4vw] bottom-[7%] z-[1] w-[34vw] max-w-[220px] md:left-[2vw] md:bottom-[10%] md:w-[14vw]" delay={0.5} from={-4}>
+        <PaintBlot tone="yellow" r={38} seed={11} splatter={7} className="w-full" />
       </Pop>
-      <Pop className="absolute right-[27vw] bottom-[2%] z-[1] w-[22vw] max-w-[190px] md:right-[19%] md:bottom-[6%] md:w-[10vw]" delay={0.7}>
-        <HandDrawnFlower variant="stemmed" seed={8} tone="lime" className="w-full" />
+      <Pop className="absolute bottom-[4%] right-[32vw] z-[1] w-[20vw] max-w-[140px] md:bottom-[9%] md:right-[19%] md:w-[8vw]" delay={0.7} from={5}>
+        <PaintBlot tone="lime" r={30} seed={17} splatter={6} className="w-full" />
       </Pop>
       <Pop className="absolute -right-[5vw] top-[9%] z-[1] w-[40vw] max-w-[290px] md:right-[-2vw] md:top-[16%] md:w-[19vw]" delay={0.6} from={4}>
         <Scribble kind="zigzag" tone="lime" tone2="white" w={260} h={110} seed={14} strokeWidth={12} className="w-full rotate-[14deg]" />

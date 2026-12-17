@@ -18,6 +18,8 @@ import { Photo } from '../ui/Photo'
 import { PolaroidPhoto } from '../ui/PolaroidPhoto'
 import { Pop } from '../ui/Pop'
 import { Reveal } from '../ui/Reveal'
+import { PaintSplats } from '../decorations/PaintSplats'
+import { splats } from '../../data/splats'
 
 export function ContactSection() {
   const c = copy.contact
@@ -29,6 +31,7 @@ export function ContactSection() {
   return (
     <section id={c.id} tabIndex={-1} aria-labelledby="contact-title" className="section has-greeter bg-lime outline-none">
       <PaperTexture grain={null} mottle={0.06} />
+      <PaintSplats items={splats.contact} />
       <div className="section-inner pb-[clamp(3.5rem,7vw,6rem)] pt-[clamp(3.4rem,8vw,6.5rem)]">
         <EditorialFrame
           mediaSide="right"

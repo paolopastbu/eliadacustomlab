@@ -11,7 +11,7 @@ import { join, resolve } from 'node:path'
 import { brand } from '../src/data/brand.ts'
 import { contactChannels, primaryChannel } from '../src/data/contacts.ts'
 import { copy } from '../src/data/copy.ts'
-import { gallery } from '../src/data/gallery.ts'
+import { galleryGroups } from '../src/data/gallery.ts'
 import { greeters, greetersEnabled } from '../src/data/greeters.ts'
 import { scenes } from '../src/data/process.ts'
 import { projects } from '../src/data/projects.ts'
@@ -62,11 +62,15 @@ for (const p of projects) {
 }
 
 /* ---------- Archivio ---------- */
-const photos = gallery.filter((g) => g.type === 'photo')
-for (const g of photos) {
-  if (g.type !== 'photo') continue
-  checkImage('Archivio', g.src, g.placeholder, `foto ${g.id}`)
-  if (!g.placeholder && /da sostituire/i.test(g.alt)) add('todo', 'Archivio', `alt di ${g.id} contiene ancora "da sostituire"`)
+for (const grp of galleryGroups) {
+  const area = `Archivio · ${grp.label}`
+  const ok = grp.layout === 'row' ? [3, 4] : [3]
+  if (!ok.includes(grp.photos.length)) add('error', area, `ha ${grp.photos.length} foto: il layout "${grp.layout}" ne prevede ${ok.join(' o ')} (src/data/gallery.ts)`)
+  for (const g of grp.photos) {
+    checkImage(area, g.src, g.placeholder, `foto ${g.id}`)
+    if (!g.placeholder && /da sostituire/i.test(g.alt)) add('todo', area, `alt di ${g.id} contiene ancora "da sostituire"`)
+    if (!g.placeholder && !g.title) add('todo', area, `${g.id}: manca il nome del soggetto (title), che va sotto la foto`)
+  }
 }
 
 /* ---------- Behind the scenes ---------- */

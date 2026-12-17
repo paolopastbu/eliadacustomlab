@@ -79,8 +79,9 @@ Script di servizio (si lanciano a mano, non servono per l'uso normale):
    │  ├─ copy.ts            testi delle sezioni (About, Process, Archivio, Contatti…)
    │  ├─ process.ts         i 6 passaggi + le pagine di "Behind the scenes"
    │  ├─ projects.ts        i 3 progetti in evidenza
-   │  ├─ gallery.ts         l'archivio fotografico + categorie + filtri
+   │  ├─ gallery.ts         l'archivio fotografico: 4 sottosezioni (Characters, Abbigliamento, Bambini, Cartoon) da 3 foto
    │  ├─ greeters.ts        le GIF dell'artista: quale in quale sezione, accese/spente
+   │  ├─ splats.ts          le macchie di pittura sparse per la pagina (posizione, colore, forma)
    │  └─ contacts.ts        canali di contatto
    ├─ components/
    │  ├─ sections/          Header, HeroSection, AboutSection, HandmadeProcessSection,
@@ -107,30 +108,52 @@ Salva il file e (con `npm run dev` acceso) il sito si aggiorna da solo.
 | testi di "Behind the brushes", titoli di sezione, testi dell'archivio e dei contatti | `src/data/copy.ts` |
 | i sei passaggi di "Made by hand" e le note di "Before the last brushstroke" | `src/data/process.ts` |
 | nome, "THE IDEA" e "THE HANDWORK" dei tre progetti | `src/data/projects.ts` |
-| foto dell'archivio, ordine, didascalie, categorie | `src/data/gallery.ts` |
+| foto dell'archivio (4 sottosezioni da 3), nomi dei file, cornici, didascalie | `src/data/gallery.ts` |
+| macchie di pittura sparse per la pagina (quante, dove, di che colore) | `src/data/splats.ts` (quelle della prima schermata sono in `HeroSection.tsx`) |
 
 **Progetti in evidenza** (`projects.ts`): per ogni progetto compila `name`, `idea`, `handwork`, sostituisci le due foto
 (`main`, `detail`; facoltativa `wip`) e metti `placeholder: false`. Il lato della foto (`side`), il colore di fondo (`tone`)
 e se il fondo è granuloso (`grain`) sono già impostati per alternare ritmo e colore.
 
-**Archivio** (`gallery.ts`): ogni foto ha `size` (la sua forma nel collage), `category`, `order`, `frame` (stampa, polaroid o senza cornice),
-`tape` (nastro) e `rotate` (piccola inclinazione). Puoi aggiungere o togliere foto liberamente: la griglia si riadatta.
-Con più di 15 foto imposta `galleryConfig.showFilters = true` per mostrare i filtri per categoria.
+**Archivio** (`gallery.ts`): è diviso in **4 sottosezioni da 3 foto** — Characters, Abbigliamento, Bambini, Cartoon —
+ognuna con il suo titolo e la sua cartella (vedi sotto). Di norma 3 foto; Characters e Cartoon ne hanno 4. Per ogni sottosezione scegli il `layout`
+(`feature-left`, `feature-right`, `trio-tall`, `trio-square`, `row`: come si dispongono le 3 foto) e, per ogni foto,
+`title` (**il nome del soggetto: compare sempre sotto la foto** e nell'ingrandimento; se lo lasci vuoto si legge il nome della sottosezione),
+`frame` (stampa, polaroid o senza cornice), `tape` (nastro), `rotate` (piccola inclinazione) e, se vuoi, `description`. Gli altri layout sono pensati per esattamente 3 foto, `row` accetta 3 o 4 (con 4: due righe da due): `check:content` segnala se i numeri non tornano.
+Nell'ingrandimento le frecce scorrono le 3 foto della sottosezione.
+
+Gli altri layout ritagliano le foto al centro per riempire la forma; **`row`** no: le tre foto stanno alla stessa altezza,
+ognuna con le sue proporzioni, quindi va bene con formati misti (è quello di Characters e Abbigliamento). Legge le proporzioni dal
+manifest, perciò serve aver lanciato `npm run images:optimize`. Quando metti le foto vere nelle altre sottosezioni,
+se non sono dei formati consigliati sotto, imposta `layout: 'row'`.
 
 ## Aggiungere le foto
 
 1. Metti i file (JPG, PNG o WebP, anche grandi: nessun ridimensionamento a mano) in `photos-originali/<cartella>/`,
    con le stesse cartelle di `public/images/`: `artist`, `projects`, `gallery`, `process`, `hero`.
-   Esempio: `photos-originali/gallery/gallery-01.jpg`.
-2. Lancia `npm run images:optimize`. Per ogni foto crea versioni AVIF e WebP a 480–2000 px, un JPG di riserva
+   **L'archivio ha una cartella per ogni sottosezione:**
+
+   ```
+   photos-originali/gallery/
+   ├─ characters/      characters-01.jpg · characters-02.jpg · characters-03.jpg
+   ├─ abbigliamento/   abbigliamento-01.jpg · abbigliamento-02.jpg · abbigliamento-03.jpg
+   ├─ bambini/         bambini-01.jpg · bambini-02.jpg · bambini-03.jpg
+   └─ cartoon/         cartoon-01.jpg · cartoon-02.jpg · cartoon-03.jpg
+   ```
+
+   (le stesse cartelle esistono in `public/images/gallery/`, con i segnaposto SVG: puoi mettere le foto anche lì).
+2. Lancia `npm run images:optimize` (**con `npm run dev` acceso lo fa da solo**, all'avvio e ogni volta che aggiungi o sostituisci una foto, e ricarica la pagina; il sito non usa i tuoi originali ma le versioni leggere create da questo comando). Per ogni foto crea versioni AVIF e WebP a 480–2000 px, un JPG di riserva
    e aggiorna `src/data/images.manifest.json`. I file generati vanno in `public/images/_opt/`.
    Rilanciarlo è sicuro: salta le foto già aggiornate e toglie quelle non più presenti.
-3. Nel file di dati cambia il percorso, ad esempio in `gallery.ts`: `src: '/images/gallery/gallery-01.jpg'`,
-   scrivi un `alt` che descriva la foto e togli `placeholder: true`.
+3. Nel file di dati cambia il nome del file. Per l'archivio, in `gallery.ts`, basta cambiare l'estensione:
+   `file: 'characters-01.svg'` → `file: 'characters-01.jpg'` (percorso e cartella sono automatici, e il segnaposto
+   si spegne da solo). Scrivi anche un `alt` che descriva la foto. Per gli altri file di dati cambia il `src` e togli `placeholder: true`.
 4. `npm run check:content` ti dice cosa è ancora segnaposto.
 
 Il componente `Photo` usa da solo `<picture>` con AVIF → WebP → JPG, `srcset`/`sizes`, `width`/`height` (niente salti di layout)
 e `loading="lazy"`. Se una foto non è passata da `images:optimize` viene usata così com'è: funziona, ma pesa di più.
+
+**Nomi dei file:** niente spazi né accenti (le foto copiate da WhatsApp si chiamano "WhatsApp Image …": rinominale, altrimenti le versioni responsive non si caricano).
 
 **Ritaglio:** le foto riempiono la cornice con `object-fit: cover`, quindi vengono ritagliate al centro.
 Le dimensioni consigliate qui sotto evitano quasi ogni taglio; fotografa lasciando un po' d'aria attorno al soggetto.
@@ -138,23 +161,21 @@ Le dimensioni consigliate qui sotto evitano quasi ogni taglio; fotografa lascian
 | Dove | File | Formato consigliato |
 | --- | --- | --- |
 | About, foto principale | `artist/artist-at-work` | 1200×1500 (4:5) |
-| About, foto piccola | `artist/artist-brushes` | 900×900 (1:1) |
+| About, foto piccola (polaroid, ritaglio centrale quadrato) | `artist/artist-brushes` | 1350×900 (3:2) |
 | Progetto 1 | `projects/custom-01-main` · `-detail` | 1100×1210 · 900×900 |
 | Progetto 2 | `projects/custom-02-main` · `-detail` · `-wip-01` | 1200×1200 · 900×900 · 800×1000 |
 | Progetto 3 | `projects/custom-03-main` · `-detail` | 1080×1200 · 900×900 |
-| Archivio `feature` | `gallery/gallery-01` | 1110×1500 (3:4) |
-| Archivio `wide` | `gallery/gallery-02`, `-07` | 1550×1000 (3:2) |
-| Archivio `square` | `gallery/gallery-03` | 1200×1200 |
-| Archivio `small` | `gallery/gallery-04`, `-05` | 900×900 |
-| Archivio `tall` | `gallery/gallery-06` | 960×1500 (2:3) |
-| Archivio `strip` | `gallery/gallery-08`, `-09` | 1800×810 (panoramica ~2,2:1) |
+| Archivio · Characters | `gallery/characters/characters-01` … `-04` | qualsiasi (layout `row`, nessun ritaglio) |
+| Archivio · Abbigliamento | `gallery/abbigliamento/abbigliamento-01` … `-03` | qualsiasi (layout `row`, nessun ritaglio) |
+| Archivio · Bambini | `gallery/bambini/bambini-01` … `-03` | 960×1500 (2:3) |
+| Archivio · Cartoon | `gallery/cartoon/cartoon-01` … `-04` | qualsiasi (layout `row`, nessun ritaglio) |
 | Behind the scenes | `process/scene-01-sketch`, `-04-hands` | 960×1200 |
 |  | `process/scene-02-brushes`, `-05-detail` | 1200×960 |
 |  | `process/scene-03-wip` | 1000×1000 |
 | Contatti | `hero/contact-sneaker` · `contact-detail` | 1200×1200 · 900×900 |
 | Hero (facoltativa) | ritaglio PNG/WebP con trasparenza | vedi `brand.hero.cutout` in `brand.ts` |
 
-Ogni foto dell'archivio si apre ingrandita nella lightbox (tastiera, touch, ESC).
+Ogni foto dell'archivio si apre ingrandita nella lightbox (tastiera, touch, ESC) e si può scorrere tra le 3 foto della sua sottosezione.
 
 ## Le GIF dell'artista (una per sezione)
 
@@ -276,9 +297,8 @@ Questo è l'elenco di tutto ciò che **non** è definitivo. `npm run check:conte
 
 Non ho usato foto di stock né immagini generate: dove mancava una foto dell'artista c'è un segnaposto riconoscibile.
 
-- [ ] **About:** `artist-at-work`, `artist-brushes`
 - [ ] **Progetti:** `custom-01-main`, `custom-01-detail`, `custom-02-main`, `custom-02-detail`, `custom-02-wip-01`, `custom-03-main`, `custom-03-detail`
-- [ ] **Archivio:** `gallery-01` … `gallery-09`
+- [ ] **Archivio** (una cartella per sottosezione): `bambini-01…03`. *(Characters, Abbigliamento, Cartoon e le due foto di About sono già quelle vere.)*
 - [ ] **Behind the scenes:** `scene-01-sketch`, `scene-02-brushes`, `scene-03-wip`, `scene-04-hands`, `scene-05-detail`
 - [ ] **Contatti:** `contact-sneaker`, `contact-detail`
 - [ ] *(facoltativa)* ritaglio della sneaker per la hero

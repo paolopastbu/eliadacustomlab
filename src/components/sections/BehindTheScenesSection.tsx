@@ -12,6 +12,8 @@ import { Note } from '../ui/Note'
 import { PolaroidPhoto } from '../ui/PolaroidPhoto'
 import { Pop } from '../ui/Pop'
 import { Reveal } from '../ui/Reveal'
+import { PaintSplats } from '../decorations/PaintSplats'
+import { splats } from '../../data/splats'
 
 const RATIO: Record<Scene['shape'], string> = { portrait: '4 / 5', landscape: '5 / 4', square: '1 / 1' }
 
@@ -34,6 +36,7 @@ export function BehindTheScenesSection() {
   return (
     <section id={c.id} aria-labelledby="scenes-title" className="section has-greeter bg-paper">
       <PaperTexture grain="fine" grainStrength={0.1} fibers={0.05} notebook />
+      <PaintSplats items={splats.scenes} />
       <SpiralBinding className="absolute inset-x-0 top-0 z-[2] -translate-y-[10px]" />
 
       <div className="section-inner pb-[clamp(4.5rem,9vw,8rem)] pt-[clamp(4.4rem,9vw,8rem)]">

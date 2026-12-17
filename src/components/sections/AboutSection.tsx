@@ -11,12 +11,15 @@ import { Photo } from '../ui/Photo'
 import { PolaroidPhoto } from '../ui/PolaroidPhoto'
 import { Pop } from '../ui/Pop'
 import { Reveal } from '../ui/Reveal'
+import { PaintSplats } from '../decorations/PaintSplats'
+import { splats } from '../../data/splats'
 
 export function AboutSection() {
   const c = copy.about
   return (
     <section id={c.id} aria-labelledby="about-title" className="section has-greeter bg-lime">
       <PaperTexture grain={null} mottle={0.07} />
+      <PaintSplats items={splats.about} />
       <div className="section-inner pb-20 pt-[clamp(3.4rem,8vw,6.5rem)] lg:pb-28">
         <EditorialFrame
           mediaSide="right"
@@ -63,7 +66,7 @@ export function AboutSection() {
               </Pop>
               {/* foto secondaria, appoggiata e leggermente ruotata */}
               <Reveal
-                className="absolute -bottom-6 left-[3%] z-10 w-[40%] max-w-[260px] md:left-[-17%] md:bottom-[7%] md:w-[38%] lg:left-[3%] lg:w-[34%] xl:left-[-19%] xl:w-[38%]"
+                className="absolute -bottom-6 left-[3%] z-10 w-[50%] max-w-[320px] md:left-[-17%] md:bottom-[7%] md:w-[46%] lg:left-[3%] lg:w-[42%] xl:left-[-19%] xl:w-[46%]"
                 delay={0.25}
                 rotate={4}
               >
@@ -71,14 +74,14 @@ export function AboutSection() {
                   src={c.photoSecondary.src}
                   alt={c.photoSecondary.alt}
                   placeholder={c.photoSecondary.placeholder}
-                  ratio="1 / 1"
+                  ratio="3 / 2"
                   frame="polaroid"
                   tape="top"
                   tapeTone="pink"
                   rotate={-4}
                   caption={c.photoSecondary.caption}
                   seed={3}
-                  sizes="(min-width: 1024px) 20vw, 40vw"
+                  sizes="(min-width: 1024px) 24vw, 50vw"
                 />
               </Reveal>
               {/* annotazione sulla foto principale */}

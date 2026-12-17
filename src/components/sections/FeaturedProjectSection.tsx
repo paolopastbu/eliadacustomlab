@@ -18,6 +18,8 @@ import { Photo } from '../ui/Photo'
 import { PolaroidPhoto } from '../ui/PolaroidPhoto'
 import { Pop } from '../ui/Pop'
 import { Reveal } from '../ui/Reveal'
+import { PaintSplats } from '../decorations/PaintSplats'
+import { projectSplats } from '../../data/splats'
 
 const BG = { pink: 'bg-pink', lime: 'bg-lime', yellow: 'bg-yellow' } as const
 
@@ -167,6 +169,7 @@ export function FeaturedProjectSection({ project: p, index }: { project: Project
   return (
     <article id={p.id} aria-labelledby={titleId} className={cn('section has-greeter', BG[p.tone])}>
       {p.grain ? <PaperTexture grain="coarse" grainStrength={0.55} mottle={0.16} /> : <PaperTexture grain={null} mottle={0.05} />}
+      <PaintSplats items={projectSplats(index, p.tone)} />
       <div className="section-inner pb-[clamp(5.5rem,10vw,9rem)] pt-[clamp(5.2rem,9vw,9rem)]">
         <EditorialFrame
           mediaSide={p.side}

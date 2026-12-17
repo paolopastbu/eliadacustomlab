@@ -13,10 +13,10 @@
  * WebP (480, 800, 1200, 1600, 2000 px) più un JPEG/PNG di riserva, e scrive
  * src/data/images.manifest.json. Il componente <Photo> lo legge da solo e usa
  * <picture> con srcset/sizes: nei file di dati basta indicare il percorso
- * logico, es. '/images/gallery/gallery-01.jpg'.
+ * logico, es. '/images/gallery/characters/characters-01.jpg'.
  *
  * Il percorso logico è '/images/' + percorso del file relativo alla cartella
- * di partenza (photos-originali/gallery/gallery-01.jpg → /images/gallery/gallery-01.jpg).
+ * di partenza (photos-originali/gallery/characters/characters-01.jpg → /images/gallery/characters/characters-01.jpg).
  * Gli SVG (segnaposto, decorazioni) vengono ignorati.
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
@@ -45,7 +45,11 @@ function* walk(dir) {
   }
 }
 
-const upToDate = (out, srcMtime) => !force && existsSync(out) && statSync(out).mtimeMs >= srcMtime
+// Una foto è "già aggiornata" se il file originale ha la stessa firma (dimensione + data) di quando
+// l'ho ottimizzata: così si accorge anche di una foto sostituita con un file più vecchio o della stessa data.
+const previous = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, 'utf8')) : {}
+let sameSource = false
+const upToDate = (out) => !force && sameSource && existsSync(out)
 
 const manifest = {}
 const seen = new Set()
@@ -63,7 +67,9 @@ for (const base of SOURCES.filter(existsSync)) {
     seen.add(key)
 
     const noExt = rel.replace(/\.[^.]+$/, '')
-    const mtime = statSync(file).mtimeMs
+    const st = statSync(file)
+    const source = `${st.size}-${Math.round(st.mtimeMs)}`
+    sameSource = previous[key]?.source === source
     const input = sharp(file, { failOn: 'none' }).rotate() // rispetta l'orientamento EXIF
     const meta = await sharp(file, { failOn: 'none' }).metadata()
     const swap = (meta.orientation ?? 1) >= 5 // foto scattata in verticale: larghezza e altezza si scambiano
@@ -81,7 +87,7 @@ for (const base of SOURCES.filter(existsSync)) {
       const row = { width: w, webp: `/images/_opt/${stem}.webp`, avif: `/images/_opt/${stem}.avif` }
       for (const fmt of ['webp', 'avif']) {
         const out = join(OUT, `${stem}.${fmt}`)
-        if (upToDate(out, mtime)) { reused++; continue }
+        if (upToDate(out)) { reused++; continue }
         const pipe = input.clone().resize({ width: w, withoutEnlargement: true })
         await (fmt === 'webp' ? pipe.webp({ quality: QUALITY.webp, effort: 5 }) : pipe.avif({ quality: QUALITY.avif, effort: 4 })).toFile(out)
         made++
@@ -94,14 +100,14 @@ for (const base of SOURCES.filter(existsSync)) {
     const fbW = Math.min(W, FALLBACK_MAX)
     const fbRel = `/images/_opt/${noExt}-fallback.${fbExt}`
     const fbOut = join(OUT, `${noExt}-fallback.${fbExt}`)
-    if (upToDate(fbOut, mtime)) reused++
+    if (upToDate(fbOut)) reused++
     else {
       const pipe = input.clone().resize({ width: fbW, withoutEnlargement: true })
       await (hasAlpha ? pipe.png({ compressionLevel: 9 }) : pipe.jpeg({ quality: QUALITY.jpeg, mozjpeg: true })).toFile(fbOut)
       made++
     }
 
-    manifest[key] = { width: W, height: H, variants, fallback: fbRel }
+    manifest[key] = { width: W, height: H, variants, fallback: fbRel, source }
     console.log(`✓ ${key}  ${W}×${H}  → ${uniq.join('/')} px${hasAlpha ? '  (trasparenza)' : ''}`)
   }
 }

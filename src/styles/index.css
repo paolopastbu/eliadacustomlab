@@ -533,69 +533,138 @@
 }
 
 /* ------------------------------------------------------------------ *
- *  THE CUSTOM ARCHIVE — collage editoriale
- *  Desktop/tablet (≥768px): CSS Grid a 6 colonne, righe "mezza cella".
- *  Mobile: colonne CSS, le foto grandi occupano tutta la larghezza.
+ *  THE CUSTOM ARCHIVE — 4 sottosezioni da 3 foto, ognuna con il suo collage
+ *  Telefono: la prima foto occupa tutta la larghezza, le altre due stanno affiancate.
+ *  Dai 768px: griglia a 6 colonne con righe "mezza cella"; la forma delle foto
+ *  dipende dal `layout` (data-layout, vedi src/data/gallery.ts).
  * ------------------------------------------------------------------ */
 .archive-wrap {
   container-type: inline-size;
+  /* spazio vuoto tra una sottosezione e la successiva (ci sta anche una macchia di pittura) */
+  --group-gap: clamp(5.5rem, 12vw, 9.5rem);
+}
+.archive-group + .archive-group {
+  margin-top: var(--group-gap);
+}
+.archive-group-head {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.8rem, 2vw, 1.4rem);
+  margin-bottom: clamp(1.6rem, 3.4vw, 2.8rem);
+}
+.archive-group-head--right {
+  justify-content: flex-end;
+}
+@media (max-width: 47.99rem) {
+  /* su telefono i titoli stanno sempre a sinistra */
+  .archive-group-head--right {
+    justify-content: flex-start;
+  }
 }
 .archive-grid {
   --gap: 14px;
   list-style: none;
   margin: 0;
   padding: 0;
-  column-count: 2;
-  column-gap: var(--gap);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
 }
 .archive-item {
   position: relative;
-  break-inside: avoid;
-  margin-bottom: var(--gap);
 }
-.archive-item--feature,
-.archive-item--wide,
-.archive-item--strip,
-.archive-item--note {
-  column-span: all;
-}
-.archive-item--feature {
-  aspect-ratio: 4 / 5;
-}
-.archive-item--wide {
-  aspect-ratio: 5 / 4;
-}
-.archive-item--strip {
-  aspect-ratio: 2 / 1;
-}
-.archive-item--square,
-.archive-item--small {
+/* la foto (con cornice e nastro); sotto, il nome del soggetto (.archive-label) */
+.archive-photo {
+  position: relative;
+  flex: none;
   aspect-ratio: 1 / 1;
 }
-.archive-item--tall {
-  aspect-ratio: 3 / 4;
+@media (max-width: 47.99rem) {
+  .archive-grid {
+    /* le etichette stanno sotto le foto: serve spazio per non toccare il nastro di quelle sotto */
+    row-gap: 2.2rem;
+  }
+  .archive-item:first-child {
+    grid-column: 1 / -1;
+  }
+  .archive-grid[data-layout^='feature'] .archive-item:first-child .archive-photo {
+    aspect-ratio: 4 / 5;
+  }
+  .archive-grid[data-layout='trio-tall'] .archive-item:not(:first-child) .archive-photo {
+    aspect-ratio: 3 / 4;
+  }
 }
-.archive-item--note {
-  aspect-ratio: auto;
-  padding: 0.6rem 0;
+
+/* layout "row": le foto stanno alla stessa altezza, larghe quanto le loro proporzioni (--ar), senza ritaglio.
+   Su telefono: le prime due affiancate, la terza a tutta larghezza, così restano grandi.
+   Su tablet (768–1023px) lo si fa solo se la terza foto è orizzontale (data-wide-last): una verticale a tutta
+   larghezza sarebbe più alta dello schermo. */
+.archive-grid[data-layout='row'] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  /* spazio per l'etichetta della riga sopra e per il nastro della foto sotto */
+  row-gap: max(var(--gap), 2.2rem);
+}
+.archive-grid[data-layout='row'] .archive-item {
+  flex: var(--ar, 1) 1 0;
+  min-width: 0;
+}
+.archive-grid[data-layout='row'] .archive-photo {
+  aspect-ratio: var(--ar, 1);
+}
+@media (max-width: 47.99rem) {
+  .archive-grid[data-layout='row'] .archive-item:nth-child(n + 3) {
+    flex: 1 1 100%;
+  }
+}
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .archive-grid[data-layout='row'][data-wide-last] .archive-item:nth-child(3) {
+    flex: 1 1 100%;
+  }
+}
+/* 4 foto (da 768px in su): due righe da due. L'interruzione è un elemento vuoto a tutta larghezza
+   messo tra la 2ª e la 3ª foto (con `order`, senza cambiare l'ordine di lettura); essendo una riga a sé
+   raddoppierebbe lo spazio, quindi lo spazio tra le righe si dimezza. */
+@media (min-width: 48rem) {
+  .archive-grid[data-layout='row'][data-count='4'] {
+    row-gap: calc(max(var(--gap), 2.2rem) / 2);
+    /* due foto per riga a tutta larghezza sarebbero più alte dello schermo: le tengo a una misura comoda */
+    max-width: 1100px;
+    margin-inline: auto;
+  }
+  .archive-grid[data-layout='row'][data-count='4']::after {
+    content: '';
+    order: 2;
+    flex: 0 0 100%;
+    height: 0;
+  }
+  .archive-grid[data-layout='row'][data-count='4'] .archive-item:nth-child(-n + 2) {
+    order: 1;
+  }
+  .archive-grid[data-layout='row'][data-count='4'] .archive-item:nth-child(n + 3) {
+    order: 3;
+  }
 }
 
 @media (min-width: 48rem) {
   .archive-grid {
     --cols: 6;
     --gap: clamp(16px, 3vw, 46px);
-    display: grid;
-    column-count: auto;
     grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
     /* mezza cella: 2 righe + 1 gap = una cella quadrata */
     grid-auto-rows: calc(((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols) - var(--gap)) / 2);
-    gap: var(--gap);
     grid-auto-flow: dense;
   }
-  .archive-item {
-    margin: 0;
-    aspect-ratio: auto !important;
-    padding: 0;
+  /* nelle celle della griglia la foto riempie lo spazio che resta sopra l'etichetta */
+  .archive-photo {
+    flex: 1 1 0;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+  .archive-grid[data-layout='row'] .archive-photo {
+    flex: none;
+    aspect-ratio: var(--ar, 1);
   }
   .archive-item--feature {
     grid-column: span 3;
@@ -613,22 +682,15 @@
     grid-column: span 2;
     grid-row: span 6;
   }
-  .archive-item--strip {
-    grid-column: span 2;
-    grid-row: span 2;
-  }
-  .archive-item--small {
-    grid-column: span 1;
-    grid-row: span 2;
-  }
-  .archive-item--note {
-    grid-column: span 1;
-    grid-row: span 4;
+  /* foto grande a destra: le due piccole restano a sinistra, impilate */
+  .archive-grid[data-layout='feature-right'] .archive-item--feature {
+    grid-column: 4 / span 3;
   }
 }
 
 .archive-btn {
-  display: block;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   height: 100%;
   padding: 0;
@@ -659,33 +721,18 @@
     z-index: 6;
   }
 }
-.archive-caption {
-  position: absolute;
-  left: 50%;
-  bottom: clamp(10px, 1.4vw, 20px);
-  z-index: 4;
-  max-width: 88%;
-  translate: -50% 6px;
-  padding: 0.18em 0.7em;
-  background: var(--color-paper);
+.archive-label {
+  display: block;
+  flex: none;
+  margin-top: clamp(0.55rem, 1.1vw, 1rem);
+  padding: 0 0.3em;
   font-family: var(--font-note);
-  font-size: clamp(1.05rem, 1.5vw, 1.4rem);
-  line-height: 1.1;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    opacity 0.3s,
-    translate 0.35s var(--ease-brush);
-}
-@media (hover: hover) {
-  .archive-btn:hover .archive-caption,
-  .archive-btn:focus-visible .archive-caption {
-    opacity: 1;
-    translate: -50% 0;
-  }
+  font-size: clamp(1.3rem, 1.75vw, 1.7rem);
+  line-height: 1.05;
+  text-align: center;
+  /* i nomi lunghi vanno a capo invece di essere tagliati */
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 /* ------------------------------------------------------------------ *

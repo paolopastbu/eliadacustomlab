@@ -1,26 +1,20 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { copy } from '../../data/copy'
-import {
-  gallery,
-  galleryCategories,
-  galleryConfig,
-  type GalleryCategory,
-  type GalleryEntry,
-  type GalleryPhoto,
-} from '../../data/gallery'
+import { galleryGroups, type GalleryPhoto } from '../../data/gallery'
+import { imageAspect } from '../../lib/assets'
 import { cn } from '../../lib/cn'
 import { BrushStroke } from '../decorations/BrushStroke'
 import { HandArrow } from '../decorations/HandArrow'
 import { HandDrawnFlower } from '../decorations/HandDrawnFlower'
-import { HandStar } from '../decorations/HandStar'
 import { PaperTexture } from '../decorations/PaperTexture'
 import { ArtistGreeter } from '../ui/ArtistGreeter'
 import { Scribble } from '../decorations/Scribble'
 import { SectionDivider } from '../decorations/SectionDivider'
-import { Note } from '../ui/Note'
 import { PolaroidPhoto } from '../ui/PolaroidPhoto'
 import { Pop } from '../ui/Pop'
 import { Reveal } from '../ui/Reveal'
+import { PaintSplats } from '../decorations/PaintSplats'
+import { archiveGapSplats, splats } from '../../data/splats'
 
 /**
  * La lightbox (Radix Dialog + animazioni) serve solo al primo click: la carico
@@ -30,20 +24,22 @@ import { Reveal } from '../ui/Reveal'
 const loadLightbox = () => import('./PhotoLightbox')
 const PhotoLightbox = lazy(() => loadLightbox().then((m) => ({ default: m.PhotoLightbox })))
 
-const categoryLabel = (id: GalleryCategory) => galleryCategories.find((c) => c.id === id)?.label ?? ''
-
-const SIZES: Record<GalleryPhoto['size'], string> = {
-  feature: '(min-width: 768px) 46vw, 100vw',
-  wide: '(min-width: 768px) 46vw, 100vw',
-  square: '(min-width: 768px) 30vw, 50vw',
-  tall: '(min-width: 768px) 30vw, 50vw',
-  strip: '(min-width: 768px) 30vw, 100vw',
-  small: '(min-width: 768px) 16vw, 50vw',
+/** larghezza della foto su schermi larghi, in base alla sua forma */
+const DESKTOP_WIDTH: Record<GalleryPhoto['size'], string> = {
+  feature: '46vw',
+  wide: '46vw',
+  square: '30vw',
+  tall: '30vw',
+  row: '40vw',
 }
+/** su telefono una foto per sottosezione occupa tutta la larghezza (di solito la prima), le altre mezza */
+const sizesFor = (size: GalleryPhoto['size'], full: boolean) =>
+  `(min-width: 768px) ${DESKTOP_WIDTH[size]}, ${full ? '100vw' : '50vw'}`
 
 export function PhotoArchiveSection() {
   const c = copy.archive
-  const [filter, setFilter] = useState<'all' | GalleryCategory>('all')
+  // sottosezione della foto aperta (resta impostata anche a lightbox chiusa, per l'animazione di uscita)
+  const [groupIndex, setGroupIndex] = useState(0)
   const [openIndex, setOpenIndex] = useState<number | null>(null)
   // dove si trova la miniatura cliccata: da lì esce la foto ingrandita
   const [origin, setOrigin] = useState<{ x: number; y: number } | null>(null)
@@ -54,25 +50,14 @@ export function PhotoArchiveSection() {
     idle(() => void loadLightbox())
   }, [])
 
-  const entries = useMemo<GalleryEntry[]>(
-    () =>
-      [...gallery]
-        .sort((a, b) => a.order - b.order)
-        .filter((e) => e.type === 'note' || filter === 'all' || e.category === filter),
-    [filter],
-  )
-  const photos = useMemo(() => entries.filter((e): e is GalleryPhoto => e.type === 'photo'), [entries])
-
   return (
     <section id={c.id} aria-labelledby="archive-title" className="section has-greeter bg-pink">
       <PaperTexture grain="coarse" grainStrength={0.6} mottle={0.2} />
+      <PaintSplats items={splats.archive} />
 
       {/* decorazioni di bordo */}
       <Pop className="absolute -right-[9vw] -top-[0.5%] z-[1] w-[22vw] max-w-[230px] md:-right-[3vw] md:top-[1.5%] md:w-[12vw]" delay={0.2} from={8}>
         <HandDrawnFlower variant="bloom" seed={34} tone="lime" className="w-full" />
-      </Pop>
-      <Pop className="absolute -left-[5vw] top-[24rem] z-[1] hidden w-[12vw] max-w-[190px] md:block" delay={0.4} from={6}>
-        <Scribble kind="loops" tone="lime" tone2="white" w={220} h={70} seed={21} strokeWidth={10} className="w-full rotate-[18deg]" />
       </Pop>
 
       <div className="section-inner pb-[clamp(4.5rem,9vw,8rem)] pt-[clamp(3.4rem,8vw,6.5rem)]">
@@ -100,100 +85,117 @@ export function PhotoArchiveSection() {
           </Reveal>
         </header>
 
-        {galleryConfig.showFilters && (
-          <div role="group" aria-label="Filtra le foto per categoria" className="mb-10 flex flex-wrap gap-3">
-            {[{ id: 'all' as const, label: 'Tutte' }, ...galleryCategories].map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                aria-pressed={filter === cat.id}
-                onClick={() => setFilter(cat.id)}
-                className={cn(
-                  'rounded-full border-2 border-ink px-4 py-1.5 font-display text-[0.85rem] uppercase tracking-[0.05em] transition-transform hover:-rotate-2',
-                  filter === cat.id ? 'bg-ink text-paper' : 'bg-paper',
-                )}
-              >
-                {cat.label}
-              </button>
-            ))}
-          </div>
-        )}
-
         <div className="archive-wrap relative">
-          <ul className="archive-grid" aria-label="Fotografie delle creazioni">
-            {entries.map((e, i) => {
-              if (e.type === 'note') {
-                return (
-                  <li key={e.id} className="archive-item archive-item--note flex items-center justify-center">
-                    <Reveal delay={0.1} className="relative px-2 text-center">
-                      <HandStar kind="spark" size={36} seed={9} delay={0.6} className="mx-auto mb-2 h-8 w-8" />
-                      <Note
-                        rotate={e.rotate ?? 3}
-                        className="!whitespace-normal !text-[1.4rem] leading-[1.05] md:!text-[clamp(1.3rem,1.9vw,1.95rem)]"
-                      >
-                        {e.text}
-                      </Note>
-                    </Reveal>
-                  </li>
-                )
-              }
-              const pIndex = photos.findIndex((p) => p.id === e.id)
-              const caption = e.title ?? e.note ?? categoryLabel(e.category)
-              return (
-                <li key={e.id} className={cn('archive-item', `archive-item--${e.size}`)}>
-                  <Reveal className="h-full" delay={(i % 3) * 0.08} y={26} rotate={e.rotate ? e.rotate * 0.6 : 0} amount={0.1}>
-                    <button
-                      type="button"
-                      className="archive-btn"
-                      data-gallery-id={e.id}
-                      aria-haspopup="dialog"
-                      aria-label={`Ingrandisci: ${e.title ?? e.alt}`}
-                      onClick={(ev) => {
-                        const r = ev.currentTarget.getBoundingClientRect()
-                        setOrigin({ x: r.left + r.width / 2, y: r.top + r.height / 2 })
-                        setOpenIndex(pIndex)
-                      }}
+          {galleryGroups.map((g, gi) => {
+            const titleId = `archive-${g.id}-title`
+            const mirrored = gi % 2 === 1 // i titoli si alternano: a sinistra, a destra, a sinistra…
+            return (
+              <div key={g.id} id={`archive-${g.id}`} role="group" aria-labelledby={titleId} className="archive-group relative">
+                <div className={cn('archive-group-head', mirrored && 'archive-group-head--right')}>
+                  <Reveal delay={0.04} y={14}>
+                    <span
+                      aria-hidden="true"
+                      className="inline-block rotate-[-4deg] rounded-full border-2 border-ink bg-paper px-3 pb-[0.1rem] pt-[0.22rem] font-display text-[0.95rem] tracking-[0.04em] shadow-[3px_3px_0_0_var(--color-ink)]"
                     >
-                      <PolaroidPhoto
-                        src={e.src}
-                        alt=""
-                        placeholder={e.placeholder}
-                        fillHeight
-                        frame={e.frame ?? 'print'}
-                        tape={e.tape ?? 'none'}
-                        tapeTone={i % 3 === 0 ? 'cream' : i % 3 === 1 ? 'lime' : 'kraft'}
-                        rotate={e.rotate ?? 0}
-                        caption={e.frame === 'polaroid' ? caption : undefined}
-                        seed={i + 1}
-                        sizes={SIZES[e.size]}
-                      />
-                      {e.frame !== 'polaroid' && <span className="archive-caption">{caption}</span>}
-                    </button>
-                    {e.note && e.frame !== 'polaroid' && (
-                      <span className="pointer-events-none absolute left-[6%] top-full z-[5] mt-[3px] hidden lg:block">
-                        <Note rotate={-3} className="!text-[1.35rem] !leading-none">
-                          {e.note}
-                        </Note>
-                      </span>
-                    )}
+                      {String(gi + 1).padStart(2, '0')}
+                    </span>
                   </Reveal>
-                </li>
-              )
-            })}
-          </ul>
+                  <Reveal delay={0.1}>
+                    <h3 id={titleId} className="type-hand relative inline-block -rotate-1 text-[clamp(2.6rem,7.4vw,5.2rem)] leading-[1.05]">
+                      <BrushStroke
+                        tone={g.tone}
+                        w={420}
+                        h={64}
+                        seed={70 + gi * 7}
+                        className="pointer-events-none absolute -bottom-[0.06em] left-[-4%] z-0 h-[0.46em] w-[108%]"
+                        style={{ aspectRatio: 'auto' }}
+                      />
+                      <span className="relative z-[1]">{g.label}</span>
+                    </h3>
+                  </Reveal>
+                </div>
 
-          {/* spazio vuoto intenzionale in fondo, riempito da una pennellata e una stella */}
-          <Pop className="pointer-events-none absolute -bottom-6 right-[2%] hidden w-[22%] max-w-[240px] md:block" delay={0.3} from={4}>
-            <BrushStroke tone="yellow" w={300} h={50} seed={44} className="w-full -rotate-[4deg]" />
-          </Pop>
-          <Pop className="pointer-events-none absolute -bottom-10 right-[26%] hidden w-12 md:block" delay={0.7}>
-            <HandStar kind="five" size={48} seed={22} fillTone="white" delay={0.9} />
-          </Pop>
+                <ul
+                  className="archive-grid"
+                  data-layout={g.layout}
+                  data-count={g.photos.length}
+                  data-wide-last={g.layout === 'row' && g.photos.length === 3 && (imageAspect(g.photos[2].src) ?? 1) >= 1.1 ? '' : undefined}
+                  aria-label={`Fotografie — ${g.label}`}
+                >
+                  {g.photos.map((e, i) => {
+                    // il nome del soggetto sta sempre sotto la foto (se manca, la sottosezione)
+                    const caption = e.title ?? g.label
+                    // nel layout "row" ogni foto tiene le sue proporzioni (dal manifest; senza, quadrata)
+                    const aspect = e.size === 'row' ? (imageAspect(e.src) ?? 1) : undefined
+                    return (
+                      <li
+                        key={e.id}
+                        className={cn('archive-item', `archive-item--${e.size}`)}
+                        style={aspect ? ({ '--ar': aspect.toFixed(4) } as React.CSSProperties) : undefined}
+                      >
+                        <Reveal className="h-full" delay={i * 0.08} y={26} rotate={e.rotate ? e.rotate * 0.6 : 0} amount={0.1}>
+                          <button
+                            type="button"
+                            className="archive-btn"
+                            data-gallery-id={e.id}
+                            aria-haspopup="dialog"
+                            aria-label={`Ingrandisci: ${e.title ?? e.alt}`}
+                            onClick={(ev) => {
+                              const r = ev.currentTarget.getBoundingClientRect()
+                              setOrigin({ x: r.left + r.width / 2, y: r.top + r.height / 2 })
+                              setGroupIndex(gi)
+                              setOpenIndex(i)
+                            }}
+                          >
+                            <div className="archive-photo">
+                              <PolaroidPhoto
+                                src={e.src}
+                                alt=""
+                                placeholder={e.placeholder}
+                                fillHeight
+                                frame={e.frame ?? 'print'}
+                                tape={e.tape ?? 'none'}
+                                tapeTone={(gi + i) % 3 === 0 ? 'cream' : (gi + i) % 3 === 1 ? 'lime' : 'kraft'}
+                                rotate={e.rotate ?? 0}
+                                caption={e.frame === 'polaroid' ? caption : undefined}
+                                seed={gi * 3 + i + 1}
+                                sizes={sizesFor(e.size, e.size === 'row' ? i >= 2 : i === 0)}
+                              />
+                            </div>
+                            {/* nella polaroid il nome sta già nella cornice, sotto l'immagine */}
+                            {e.frame !== 'polaroid' && <span className="archive-label">{caption}</span>}
+                          </button>
+                        </Reveal>
+                      </li>
+                    )
+                  })}
+                </ul>
+
+                {/* una macchia nello spazio tra questa sottosezione e la prossima */}
+                {archiveGapSplats[gi] && <PaintSplats items={[archiveGapSplats[gi]]} />}
+                {/* e uno scarabocchio a lato, nel primo spazio */}
+                {gi === 0 && (
+                  <Pop
+                    className="pointer-events-none absolute right-[-3vw] top-[calc(100%_+_var(--group-gap)/2)] z-[1] hidden w-[12vw] max-w-[190px] -translate-y-1/2 md:block"
+                    delay={0.4}
+                    from={6}
+                  >
+                    <Scribble kind="loops" tone="lime" tone2="white" w={220} h={70} seed={21} strokeWidth={10} className="w-full rotate-[-12deg]" />
+                  </Pop>
+                )}
+              </div>
+            )
+          })}
         </div>
       </div>
 
       <Suspense fallback={null}>
-        <PhotoLightbox photos={photos} index={openIndex} onIndexChange={setOpenIndex} origin={origin} />
+        <PhotoLightbox
+          photos={galleryGroups[groupIndex].photos}
+          index={openIndex}
+          onIndexChange={setOpenIndex}
+          origin={origin}
+        />
       </Suspense>
       <ArtistGreeter slot="archive" />
     </section>

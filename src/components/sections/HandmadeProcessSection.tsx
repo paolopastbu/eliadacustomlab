@@ -12,6 +12,8 @@ import { SectionDivider } from '../decorations/SectionDivider'
 import { WhiteNode } from '../ui/WhiteNode'
 import { Pop } from '../ui/Pop'
 import { Reveal } from '../ui/Reveal'
+import { PaintSplats } from '../decorations/PaintSplats'
+import { splats } from '../../data/splats'
 
 /** Piccole irregolarità per ritmo visivo: ogni passaggio è appoggiato un po' diversamente. */
 const OFFSETS = [0, 26, -6, 16, -12, 30]
@@ -37,6 +39,7 @@ export function HandmadeProcessSection() {
   return (
     <section id={c.id} aria-labelledby="process-title" className="section has-greeter bg-yellow">
       <PaperTexture grain="fine" grainStrength={0.7} mottle={0.18} />
+      <PaintSplats items={splats.process} />
 
       <div className="section-inner pb-[clamp(3.5rem,8vw,6.5rem)] pt-[clamp(3.4rem,8vw,6.5rem)]">
         <div className="relative">

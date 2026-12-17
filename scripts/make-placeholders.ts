@@ -5,7 +5,7 @@
  *
  *   npx tsx scripts/make-placeholders.ts
  *
- * Quando hai la foto vera, salvala con lo stesso nome (es. gallery-01.jpg)
+ * Quando hai la foto vera, salvala con lo stesso nome (es. characters-01.jpg)
  * e aggiorna il `src` nel file dati corrispondente.
  */
 import { mkdirSync, writeFileSync } from 'node:fs'
@@ -36,9 +36,6 @@ interface Spec {
 }
 
 const specs: Spec[] = [
-  // artist
-  { file: 'artist/artist-at-work.svg', w: 1200, h: 1500, tone: 'cream', label: "L'ARTISTA AL LAVORO", hint: 'ritratto 4:5 · mani o viso mentre dipinge', doodle: 'brush' },
-  { file: 'artist/artist-brushes.svg', w: 900, h: 900, tone: 'pink', label: 'PENNELLI E COLORI', hint: 'quadrata 1:1 · tavolo di lavoro', doodle: 'pencil' },
   // projects
   { file: 'projects/custom-01-main.svg', w: 1100, h: 1210, tone: 'peach', label: 'CUSTOM 01 · PRINCIPALE', hint: 'circa 10:11 · sneaker finita', doodle: 'sneaker' },
   { file: 'projects/custom-01-detail.svg', w: 900, h: 900, tone: 'lime', label: 'CUSTOM 01 · DETTAGLIO', hint: 'quadrata 1:1 · particolare dipinto', doodle: 'star' },
@@ -47,16 +44,10 @@ const specs: Spec[] = [
   { file: 'projects/custom-02-wip-01.svg', w: 800, h: 1000, tone: 'cream', label: 'CUSTOM 02 · IN LAVORAZIONE', hint: '4:5 · work in progress', doodle: 'brush' },
   { file: 'projects/custom-03-main.svg', w: 1080, h: 1200, tone: 'pink', label: 'CUSTOM 03 · PRINCIPALE', hint: 'circa 9:10 · sneaker finita', doodle: 'sneaker' },
   { file: 'projects/custom-03-detail.svg', w: 900, h: 900, tone: 'peach', label: 'CUSTOM 03 · DETTAGLIO', hint: 'quadrata 1:1 · particolare dipinto', doodle: 'heart' },
-  // gallery
-  { file: 'gallery/gallery-01.svg', w: 1110, h: 1500, tone: 'peach', label: 'GALLERIA 01 · CREAZIONE', hint: 'verticale ~3:4 · sneaker completa', doodle: 'sneaker' },
-  { file: 'gallery/gallery-02.svg', w: 1550, h: 1000, tone: 'lilac', label: 'GALLERIA 02 · LIFESTYLE', hint: 'orizzontale ~3:2 · sneaker indossate', doodle: 'heart' },
-  { file: 'gallery/gallery-03.svg', w: 1200, h: 1200, tone: 'cream', label: 'GALLERIA 03 · IN LAVORAZIONE', hint: 'quadrata 1:1 · work in progress', doodle: 'brush' },
-  { file: 'gallery/gallery-04.svg', w: 900, h: 900, tone: 'lime', label: 'GALLERIA 04 · DETTAGLIO', hint: 'quadrata 1:1 · particolare', doodle: 'star' },
-  { file: 'gallery/gallery-05.svg', w: 900, h: 900, tone: 'yellow', label: 'GALLERIA 05 · DETTAGLIO', hint: 'quadrata 1:1 · colori', doodle: 'star' },
-  { file: 'gallery/gallery-06.svg', w: 960, h: 1500, tone: 'pink', label: 'GALLERIA 06 · CREAZIONE', hint: 'verticale ~2:3 · sneaker completa', doodle: 'sneaker' },
-  { file: 'gallery/gallery-07.svg', w: 1550, h: 1000, tone: 'cream', label: 'GALLERIA 07 · TAVOLO', hint: 'orizzontale ~3:2 · colori e pennelli', doodle: 'pencil' },
-  { file: 'gallery/gallery-08.svg', w: 1800, h: 810, tone: 'peach', label: 'GALLERIA 08 · DETTAGLIO', hint: 'panoramica ~2:1 · particolare', doodle: 'star' },
-  { file: 'gallery/gallery-09.svg', w: 1800, h: 810, tone: 'lilac', label: 'GALLERIA 09 · LIFESTYLE', hint: 'panoramica ~2:1 · scatto d\'ambiente', doodle: 'heart' },
+  // gallery — una cartella per sottosezione (3 foto ciascuna); le forme seguono i `layout` di src/data/gallery.ts
+  { file: 'gallery/bambini/bambini-01.svg', w: 960, h: 1500, tone: 'yellow', label: 'BAMBINI 01', hint: 'verticale 2:3', doodle: 'star' },
+  { file: 'gallery/bambini/bambini-02.svg', w: 960, h: 1500, tone: 'yellow', label: 'BAMBINI 02', hint: 'verticale 2:3', doodle: 'star' },
+  { file: 'gallery/bambini/bambini-03.svg', w: 960, h: 1500, tone: 'yellow', label: 'BAMBINI 03', hint: 'verticale 2:3', doodle: 'star' },
   // behind the scenes
   { file: 'process/scene-01-sketch.svg', w: 960, h: 1200, tone: 'cream', label: 'BOZZETTO SU CARTA', hint: 'verticale 4:5 · schizzo', doodle: 'pencil' },
   { file: 'process/scene-02-brushes.svg', w: 1200, h: 960, tone: 'lime', label: 'MATITE E PENNELLI', hint: 'orizzontale 5:4 · tavolo di lavoro', doodle: 'brush' },
