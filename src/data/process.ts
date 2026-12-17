@@ -27,16 +27,17 @@ export const processSteps: ProcessStep[] = [
 
 /* ------------------------------------------------------------------ *
  *  Behind the scenes — pagine di sketchbook
- *  ⚠️ Le immagini sono placeholder. Gli appunti (note) sono quelli del brief:
- *  cambiali liberamente per adattarli alle foto che caricherai.
+ *  Due foto vere: il lavoro a metà e il risultato finale. Gli appunti (note)
+ *  sono quelli del brief; cambiali pure. Per aggiungere una pagina aggiungi
+ *  una voce qui sotto e il suo posto in `PLACE` (BehindTheScenesSection.tsx).
  * ------------------------------------------------------------------ */
 export interface Scene {
   id: string
   src: string
   alt: string
   note: string
-  /** orientamento della foto, usato per la composizione */
-  shape: 'portrait' | 'landscape' | 'square'
+  /** proporzioni della foto ("3 / 4"): uguali a quelle del file, così non viene ritagliata */
+  ratio: string
   frame: 'print' | 'polaroid' | 'bare'
   tape: 'top' | 'corner' | 'none'
   rotate: number
@@ -46,58 +47,23 @@ export interface Scene {
 
 export const scenes: Scene[] = [
   {
-    id: 'sketch',
-    src: '/images/process/scene-01-sketch.svg',
-    alt: 'Bozzetto su carta con appunti di colore',
-    note: 'Si comincia!',
-    shape: 'portrait',
-    frame: 'print',
-    tape: 'top',
-    rotate: -3,
-    placeholder: true,
-  },
-  {
-    id: 'brushes',
-    src: '/images/process/scene-02-brushes.svg',
-    alt: 'Matite, pennelli e colori sul tavolo di lavoro',
-    note: 'A little bit of colour.',
-    shape: 'landscape',
-    frame: 'polaroid',
-    tape: 'corner',
-    rotate: 2.2,
-    placeholder: true,
-  },
-  {
-    id: 'shape',
-    src: '/images/process/scene-03-wip.svg',
-    alt: 'Una sneaker ancora incompleta, a metà lavorazione',
+    id: 'wip',
+    src: '/images/process/scene-01-wip.jpeg',
+    alt: 'Giacca di jeans su un tavolo bianco con la schiena dipinta a metà, una Notte stellata in blu con la luna gialla e il cipresso ancora da colorare; accanto una tavolozza con tre blu e dei flaconi di colore',
     note: 'Prende forma...',
-    shape: 'square',
+    ratio: '3 / 4',
     frame: 'print',
     tape: 'top',
-    rotate: -1.6,
-    placeholder: true,
-  },
-  {
-    id: 'hands',
-    src: '/images/process/scene-04-hands.svg',
-    alt: "Le mani dell'artista mentre dipingono un dettaglio",
-    note: 'Almost there.',
-    shape: 'portrait',
-    frame: 'polaroid',
-    tape: 'none',
-    rotate: 3.2,
-    placeholder: true,
+    rotate: -2.4,
   },
   {
     id: 'final',
-    src: '/images/process/scene-05-detail.svg',
-    alt: 'Dettaglio della pittura a fine lavorazione',
+    src: '/images/process/scene-02-final.jpeg',
+    alt: 'Gilet di jeans appeso a una gruccia, con sulla schiena la Notte stellata finita: cielo blu a pennellate, luna arancione e cipresso nero',
     note: 'The final touch.',
-    shape: 'landscape',
+    ratio: '3 / 4',
     frame: 'print',
     tape: 'corner',
-    rotate: -2.4,
-    placeholder: true,
+    rotate: 2.2,
   },
 ]

@@ -114,96 +114,96 @@
     "fallback": "/images/_opt/gallery/abbigliamento/abbigliamento-03-fallback.jpg",
     "source": "180927-1797365566803"
   },
-  "/images/gallery/bambini/WhatsApp Image 2026-12-15 at 16.51.58-2.jpeg": {
+  "/images/gallery/bambini/bambini-01.jpeg": {
     "width": 928,
     "height": 1115,
     "variants": [
       {
         "width": 480,
-        "webp": "/images/_opt/gallery/bambini/WhatsApp Image 2026-12-15 at 16.51.58-2-480.webp",
-        "avif": "/images/_opt/gallery/bambini/WhatsApp Image 2026-12-15 at 16.51.58-2-480.avif"
+        "webp": "/images/_opt/gallery/bambini/bambini-01-480.webp",
+        "avif": "/images/_opt/gallery/bambini/bambini-01-480.avif"
       },
       {
         "width": 800,
-        "webp": "/images/_opt/gallery/bambini/WhatsApp Image 2026-12-15 at 16.51.58-2-800.webp",
-        "avif": "/images/_opt/gallery/bambini/WhatsApp Image 2026-12-15 at 16.51.58-2-800.avif"
+        "webp": "/images/_opt/gallery/bambini/bambini-01-800.webp",
+        "avif": "/images/_opt/gallery/bambini/bambini-01-800.avif"
       },
       {
         "width": 928,
-        "webp": "/images/_opt/gallery/bambini/WhatsApp Image 2026-12-15 at 16.51.58-2-928.webp",
-        "avif": "/images/_opt/gallery/bambini/WhatsApp Image 2026-12-15 at 16.51.58-2-928.avif"
+        "webp": "/images/_opt/gallery/bambini/bambini-01-928.webp",
+        "avif": "/images/_opt/gallery/bambini/bambini-01-928.avif"
       }
     ],
-    "fallback": "/images/_opt/gallery/bambini/WhatsApp Image 2026-12-15 at 16.51.58-2-fallback.jpg",
+    "fallback": "/images/_opt/gallery/bambini/bambini-01-fallback.jpg",
     "source": "58184-1797366363148"
   },
-  "/images/gallery/bambini/WhatsApp Image 2026-12-15 at 16.51.58-4.jpeg": {
+  "/images/gallery/bambini/bambini-02.jpeg": {
     "width": 896,
     "height": 1149,
     "variants": [
       {
         "width": 480,
-        "webp": "/images/_opt/gallery/bambini/WhatsApp Image 2026-12-15 at 16.51.58-4-480.webp",
-        "avif": "/images/_opt/gallery/bambini/WhatsApp Image 2026-12-15 at 16.51.58-4-480.avif"
+        "webp": "/images/_opt/gallery/bambini/bambini-02-480.webp",
+        "avif": "/images/_opt/gallery/bambini/bambini-02-480.avif"
       },
       {
         "width": 800,
-        "webp": "/images/_opt/gallery/bambini/WhatsApp Image 2026-12-15 at 16.51.58-4-800.webp",
-        "avif": "/images/_opt/gallery/bambini/WhatsApp Image 2026-12-15 at 16.51.58-4-800.avif"
+        "webp": "/images/_opt/gallery/bambini/bambini-02-800.webp",
+        "avif": "/images/_opt/gallery/bambini/bambini-02-800.avif"
       },
       {
         "width": 896,
-        "webp": "/images/_opt/gallery/bambini/WhatsApp Image 2026-12-15 at 16.51.58-4-896.webp",
-        "avif": "/images/_opt/gallery/bambini/WhatsApp Image 2026-12-15 at 16.51.58-4-896.avif"
+        "webp": "/images/_opt/gallery/bambini/bambini-02-896.webp",
+        "avif": "/images/_opt/gallery/bambini/bambini-02-896.avif"
       }
     ],
-    "fallback": "/images/_opt/gallery/bambini/WhatsApp Image 2026-12-15 at 16.51.58-4-fallback.jpg",
+    "fallback": "/images/_opt/gallery/bambini/bambini-02-fallback.jpg",
     "source": "119195-1797366363154"
   },
-  "/images/gallery/bambini/WhatsApp Image 2026-12-15 at 16.51.58-5.jpeg": {
+  "/images/gallery/bambini/bambini-03.jpeg": {
     "width": 959,
     "height": 1026,
     "variants": [
       {
         "width": 480,
-        "webp": "/images/_opt/gallery/bambini/WhatsApp Image 2026-12-15 at 16.51.58-5-480.webp",
-        "avif": "/images/_opt/gallery/bambini/WhatsApp Image 2026-12-15 at 16.51.58-5-480.avif"
+        "webp": "/images/_opt/gallery/bambini/bambini-03-480.webp",
+        "avif": "/images/_opt/gallery/bambini/bambini-03-480.avif"
       },
       {
         "width": 800,
-        "webp": "/images/_opt/gallery/bambini/WhatsApp Image 2026-12-15 at 16.51.58-5-800.webp",
-        "avif": "/images/_opt/gallery/bambini/WhatsApp Image 2026-12-15 at 16.51.58-5-800.avif"
+        "webp": "/images/_opt/gallery/bambini/bambini-03-800.webp",
+        "avif": "/images/_opt/gallery/bambini/bambini-03-800.avif"
       },
       {
         "width": 959,
-        "webp": "/images/_opt/gallery/bambini/WhatsApp Image 2026-12-15 at 16.51.58-5-959.webp",
-        "avif": "/images/_opt/gallery/bambini/WhatsApp Image 2026-12-15 at 16.51.58-5-959.avif"
+        "webp": "/images/_opt/gallery/bambini/bambini-03-959.webp",
+        "avif": "/images/_opt/gallery/bambini/bambini-03-959.avif"
       }
     ],
-    "fallback": "/images/_opt/gallery/bambini/WhatsApp Image 2026-12-15 at 16.51.58-5-fallback.jpg",
+    "fallback": "/images/_opt/gallery/bambini/bambini-03-fallback.jpg",
     "source": "116154-1797366363158"
   },
-  "/images/gallery/bambini/WhatsApp Image 2026-12-15 at 16.51.58.jpeg": {
+  "/images/gallery/bambini/bambini-04.jpeg": {
     "width": 831,
     "height": 1183,
     "variants": [
       {
         "width": 480,
-        "webp": "/images/_opt/gallery/bambini/WhatsApp Image 2026-12-15 at 16.51.58-480.webp",
-        "avif": "/images/_opt/gallery/bambini/WhatsApp Image 2026-12-15 at 16.51.58-480.avif"
+        "webp": "/images/_opt/gallery/bambini/bambini-04-480.webp",
+        "avif": "/images/_opt/gallery/bambini/bambini-04-480.avif"
       },
       {
         "width": 800,
-        "webp": "/images/_opt/gallery/bambini/WhatsApp Image 2026-12-15 at 16.51.58-800.webp",
-        "avif": "/images/_opt/gallery/bambini/WhatsApp Image 2026-12-15 at 16.51.58-800.avif"
+        "webp": "/images/_opt/gallery/bambini/bambini-04-800.webp",
+        "avif": "/images/_opt/gallery/bambini/bambini-04-800.avif"
       },
       {
         "width": 831,
-        "webp": "/images/_opt/gallery/bambini/WhatsApp Image 2026-12-15 at 16.51.58-831.webp",
-        "avif": "/images/_opt/gallery/bambini/WhatsApp Image 2026-12-15 at 16.51.58-831.avif"
+        "webp": "/images/_opt/gallery/bambini/bambini-04-831.webp",
+        "avif": "/images/_opt/gallery/bambini/bambini-04-831.avif"
       }
     ],
-    "fallback": "/images/_opt/gallery/bambini/WhatsApp Image 2026-12-15 at 16.51.58-fallback.jpg",
+    "fallback": "/images/_opt/gallery/bambini/bambini-04-fallback.jpg",
     "source": "66513-1797366363164"
   },
   "/images/gallery/cartoon/cartoon-01.jpeg": {
@@ -394,5 +394,74 @@
     ],
     "fallback": "/images/_opt/gallery/characters/characters-04-fallback.jpg",
     "source": "101009-1797366262219"
+  },
+  "/images/process/scene-01-wip.jpeg": {
+    "width": 864,
+    "height": 1152,
+    "variants": [
+      {
+        "width": 480,
+        "webp": "/images/_opt/process/scene-01-wip-480.webp",
+        "avif": "/images/_opt/process/scene-01-wip-480.avif"
+      },
+      {
+        "width": 800,
+        "webp": "/images/_opt/process/scene-01-wip-800.webp",
+        "avif": "/images/_opt/process/scene-01-wip-800.avif"
+      },
+      {
+        "width": 864,
+        "webp": "/images/_opt/process/scene-01-wip-864.webp",
+        "avif": "/images/_opt/process/scene-01-wip-864.avif"
+      }
+    ],
+    "fallback": "/images/_opt/process/scene-01-wip-fallback.jpg",
+    "source": "205153-1797515198285"
+  },
+  "/images/process/scene-02-final.jpeg": {
+    "width": 864,
+    "height": 1152,
+    "variants": [
+      {
+        "width": 480,
+        "webp": "/images/_opt/process/scene-02-final-480.webp",
+        "avif": "/images/_opt/process/scene-02-final-480.avif"
+      },
+      {
+        "width": 800,
+        "webp": "/images/_opt/process/scene-02-final-800.webp",
+        "avif": "/images/_opt/process/scene-02-final-800.avif"
+      },
+      {
+        "width": 864,
+        "webp": "/images/_opt/process/scene-02-final-864.webp",
+        "avif": "/images/_opt/process/scene-02-final-864.avif"
+      }
+    ],
+    "fallback": "/images/_opt/process/scene-02-final-fallback.jpg",
+    "source": "159883-1797515198274"
+  },
+  "/images/projects/custom-01-main.jpeg": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      {
+        "width": 480,
+        "webp": "/images/_opt/projects/custom-01-main-480.webp",
+        "avif": "/images/_opt/projects/custom-01-main-480.avif"
+      },
+      {
+        "width": 800,
+        "webp": "/images/_opt/projects/custom-01-main-800.webp",
+        "avif": "/images/_opt/projects/custom-01-main-800.avif"
+      },
+      {
+        "width": 1024,
+        "webp": "/images/_opt/projects/custom-01-main-1024.webp",
+        "avif": "/images/_opt/projects/custom-01-main-1024.avif"
+      }
+    ],
+    "fallback": "/images/_opt/projects/custom-01-main-fallback.jpg",
+    "source": "74220-1797499266886"
   }
 }

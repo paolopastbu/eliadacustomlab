@@ -5,13 +5,13 @@ Metti qui le foto vere dell'artista, nelle stesse cartelle di `public/images/`:
 ```
 photos-originali/
 ├─ artist/      foto dell'artista e dei pennelli (sezione About)
-├─ projects/    i tre progetti in evidenza
+├─ projects/    la custom in evidenza
 ├─ gallery/     l'archivio fotografico, una cartella per sottosezione:
 │  ├─ characters/
 │  ├─ abbigliamento/
 │  ├─ bambini/
 │  └─ cartoon/        (3 o 4 foto ciascuna)
-├─ process/     le pagine di "Behind the scenes"
+├─ process/     le foto di "Behind the scenes" (lavoro a metà e risultato finale)
 └─ hero/        foto della sezione contatti e, se vuoi, il ritaglio della hero
 ```
 

@@ -77,9 +77,9 @@ Script di servizio (si lanciano a mano, non servono per l'uso normale):
    ├─ data/                 ← ★ tutti i contenuti modificabili
    │  ├─ brand.ts           nome, hero, slogan, firma, SEO
    │  ├─ copy.ts            testi delle sezioni (About, Process, Archivio, Contatti…)
-   │  ├─ process.ts         i 6 passaggi + le pagine di "Behind the scenes"
-   │  ├─ projects.ts        i 3 progetti in evidenza
-   │  ├─ gallery.ts         l'archivio fotografico: 4 sottosezioni (Characters, Abbigliamento, Bambini, Cartoon) da 3 foto
+   │  ├─ process.ts         i 6 passaggi + le 2 pagine di "Behind the scenes"
+   │  ├─ projects.ts        le creazioni in evidenza (per ora solo la prima custom)
+   │  ├─ gallery.ts         l'archivio fotografico: 4 sottosezioni (Characters, Abbigliamento, Bambini, Cartoon), 3 o 4 foto ciascuna
    │  ├─ greeters.ts        le GIF dell'artista: quale in quale sezione, accese/spente
    │  ├─ splats.ts          le macchie di pittura sparse per la pagina (posizione, colore, forma)
    │  └─ contacts.ts        canali di contatto
@@ -107,16 +107,18 @@ Salva il file e (con `npm run dev` acceso) il sito si aggiorna da solo.
 | nome del brand, titolo hero, slogan, firma finale, titolo/descrizione SEO | `src/data/brand.ts` |
 | testi di "Behind the brushes", titoli di sezione, testi dell'archivio e dei contatti | `src/data/copy.ts` |
 | i sei passaggi di "Made by hand" e le note di "Before the last brushstroke" | `src/data/process.ts` |
-| nome, "THE IDEA" e "THE HANDWORK" dei tre progetti | `src/data/projects.ts` |
+| nome, "THE IDEA" e "THE HANDWORK" della custom in evidenza | `src/data/projects.ts` |
 | foto dell'archivio (4 sottosezioni da 3), nomi dei file, cornici, didascalie | `src/data/gallery.ts` |
 | macchie di pittura sparse per la pagina (quante, dove, di che colore) | `src/data/splats.ts` (quelle della prima schermata sono in `HeroSection.tsx`) |
 
-**Progetti in evidenza** (`projects.ts`): per ogni progetto compila `name`, `idea`, `handwork`, sostituisci le due foto
-(`main`, `detail`; facoltativa `wip`) e metti `placeholder: false`. Il lato della foto (`side`), il colore di fondo (`tone`)
-e se il fondo è granuloso (`grain`) sono già impostati per alternare ritmo e colore.
+**Progetti in evidenza** (`projects.ts`): oggi c'è **solo la prima custom** (la seconda e la terza sono state tolte). Per ogni progetto compila
+`name`, `idea`, `handwork` e la foto principale (`main`); facoltative la foto di dettaglio (`detail`, la piccola polaroid sul bordo) e le
+foto `wip`; con foto vere metti `placeholder: false`. Il lato della foto (`side`), il colore di fondo (`tone`) e se il fondo è granuloso
+(`grain`) servono ad alternare ritmo e colore: per aggiungere un'altra custom copia il blocco e cambia `id`, `number`, `tone`, `side`
+(e, se vuoi la sua GIF, aggiungi lo slot `project-2` in `greeters.ts`).
 
-**Archivio** (`gallery.ts`): è diviso in **4 sottosezioni da 3 foto** — Characters, Abbigliamento, Bambini, Cartoon —
-ognuna con il suo titolo e la sua cartella (vedi sotto). Di norma 3 foto; Characters e Cartoon ne hanno 4. Per ogni sottosezione scegli il `layout`
+**Archivio** (`gallery.ts`): è diviso in **4 sottosezioni** — Characters, Abbigliamento, Bambini, Cartoon —
+ognuna con il suo titolo e la sua cartella (vedi sotto). Di norma 3 foto; Characters, Bambini e Cartoon ne hanno 4. Per ogni sottosezione scegli il `layout`
 (`feature-left`, `feature-right`, `trio-tall`, `trio-square`, `row`: come si dispongono le 3 foto) e, per ogni foto,
 `title` (**il nome del soggetto: compare sempre sotto la foto** e nell'ingrandimento; se lo lasci vuoto si legge il nome della sottosezione),
 `frame` (stampa, polaroid o senza cornice), `tape` (nastro), `rotate` (piccola inclinazione) e, se vuoi, `description`. Gli altri layout sono pensati per esattamente 3 foto, `row` accetta 3 o 4 (con 4: due righe da due): `check:content` segnala se i numeri non tornano.
@@ -135,13 +137,13 @@ se non sono dei formati consigliati sotto, imposta `layout: 'row'`.
 
    ```
    photos-originali/gallery/
-   ├─ characters/      characters-01.jpg · characters-02.jpg · characters-03.jpg
-   ├─ abbigliamento/   abbigliamento-01.jpg · abbigliamento-02.jpg · abbigliamento-03.jpg
-   ├─ bambini/         bambini-01.jpg · bambini-02.jpg · bambini-03.jpg
-   └─ cartoon/         cartoon-01.jpg · cartoon-02.jpg · cartoon-03.jpg
+   ├─ characters/      characters-01 … characters-04
+   ├─ abbigliamento/   abbigliamento-01 … abbigliamento-03
+   ├─ bambini/         bambini-01 … bambini-04
+   └─ cartoon/         cartoon-01 … cartoon-04
    ```
 
-   (le stesse cartelle esistono in `public/images/gallery/`, con i segnaposto SVG: puoi mettere le foto anche lì).
+   (le stesse cartelle esistono in `public/images/gallery/`: puoi mettere le foto anche lì).
 2. Lancia `npm run images:optimize` (**con `npm run dev` acceso lo fa da solo**, all'avvio e ogni volta che aggiungi o sostituisci una foto, e ricarica la pagina; il sito non usa i tuoi originali ma le versioni leggere create da questo comando). Per ogni foto crea versioni AVIF e WebP a 480–2000 px, un JPG di riserva
    e aggiorna `src/data/images.manifest.json`. I file generati vanno in `public/images/_opt/`.
    Rilanciarlo è sicuro: salta le foto già aggiornate e toglie quelle non più presenti.
@@ -162,16 +164,12 @@ Le dimensioni consigliate qui sotto evitano quasi ogni taglio; fotografa lascian
 | --- | --- | --- |
 | About, foto principale | `artist/artist-at-work` | 1200×1500 (4:5) |
 | About, foto piccola (polaroid, ritaglio centrale quadrato) | `artist/artist-brushes` | 1350×900 (3:2) |
-| Progetto 1 | `projects/custom-01-main` · `-detail` | 1100×1210 · 900×900 |
-| Progetto 2 | `projects/custom-02-main` · `-detail` · `-wip-01` | 1200×1200 · 900×900 · 800×1000 |
-| Progetto 3 | `projects/custom-03-main` · `-detail` | 1080×1200 · 900×900 |
+| Progetto 1 (la prima custom) | `projects/custom-01-main` | circa 1100×1210 (10:11) |
 | Archivio · Characters | `gallery/characters/characters-01` … `-04` | qualsiasi (layout `row`, nessun ritaglio) |
 | Archivio · Abbigliamento | `gallery/abbigliamento/abbigliamento-01` … `-03` | qualsiasi (layout `row`, nessun ritaglio) |
-| Archivio · Bambini | `gallery/bambini/bambini-01` … `-03` | 960×1500 (2:3) |
+| Archivio · Bambini | `gallery/bambini/bambini-01` … `-04` | qualsiasi (layout `row`, nessun ritaglio) |
 | Archivio · Cartoon | `gallery/cartoon/cartoon-01` … `-04` | qualsiasi (layout `row`, nessun ritaglio) |
-| Behind the scenes | `process/scene-01-sketch`, `-04-hands` | 960×1200 |
-|  | `process/scene-02-brushes`, `-05-detail` | 1200×960 |
-|  | `process/scene-03-wip` | 1000×1000 |
+| Behind the scenes | `process/scene-01-wip`, `scene-02-final` | 864×1152 (3:4, indicare `ratio` in `process.ts` se cambia) |
 | Contatti | `hero/contact-sneaker` · `contact-detail` | 1200×1200 · 900×900 |
 | Hero (facoltativa) | ritaglio PNG/WebP con trasparenza | vedi `brand.hero.cutout` in `brand.ts` |
 
@@ -180,7 +178,7 @@ Ogni foto dell'archivio si apre ingrandita nella lightbox (tastiera, touch, ESC)
 ## Le GIF dell'artista (una per sezione)
 
 In ogni sezione compare l'artista che spunta dal bordo destro, nell'angolo in basso a destra, con la sua animazione.
-Sono **9 GIF** (le hai create tu), configurate in `src/data/greeters.ts`:
+Sono **7 GIF** (le hai create tu), configurate in `src/data/greeters.ts`:
 
 | Sezione | File in `public/images/` | Cosa fa |
 | --- | --- | --- |
@@ -188,8 +186,6 @@ Sono **9 GIF** (le hai create tu), configurate in `src/data/greeters.ts`:
 | About | `Paint-Splashed Sneaker Surprise-1.gif` | tiene una sneaker bianca, schizzi di colore intorno |
 | Made by hand | `Animated Girl Reveals Shoe Doodle-5.gif` | disegna una sneaker sul taccuino e la mostra |
 | Progetto 1 | `Animated Painted Sneaker Showcase-2.gif` | mostra la sneaker con gli schizzi di colore |
-| Progetto 2 | `Red-Haired Artist’s Sneaker Transformation-6.gif` | dipinge la sneaker fino a farla rosa |
-| Progetto 3 | `Right-Edge Sneaker Peek Animation-3.gif` | spunta dal bordo con la sneaker |
 | Archivio | `Curious Inspection to Thumbs Up-7.gif` | osserva con la lente, poi pollice in su |
 | Behind the scenes | `Painterly Artist’s Lucky Brushstroke-9.gif` | dà una pennellata e incrocia le dita |
 | Contatti | `Animated Girl Presenting Smartphone-10.gif` | presenta uno smartphone |
@@ -211,7 +207,7 @@ Sono **9 GIF** (le hai create tu), configurate in `src/data/greeters.ts`:
   nell'angolo (le GIF si muovono da sole). Nessuna animazione continua oltre alle GIF stesse, che sono l'eccezione voluta al divieto.
 - I nomi dei file contengono spazi e apostrofi: funziona, ma conviene rinominarli (es. `artist-about.gif`) e aggiornare `src` in `greeters.ts`,
   perché alcuni hosting o strumenti gestiscono male quei caratteri.
-- **Non più usate** (si possono eliminare): `Cheerful Artist Peeking and Waving.gif`, `Curious Girl’s Magnifying Glass Adventure-8.gif`
+- **Non più usate** (si possono eliminare): `Red-Haired Artist’s Sneaker Transformation-6.gif` e `Right-Edge Sneaker Peek Animation-3.gif` (delle custom 2 e 3, tolte), `Cheerful Artist Peeking and Waving.gif`, `Curious Girl’s Magnifying Glass Adventure-8.gif`
   (la ragazza con la lente e il pollice, tolta da Behind the scenes) e `Woman’s Heart Sketch Reveal Animation-4.gif` (il taccuino con il cuore, tolta dal footer).
   Per rimetterne una in una sezione nuova (es. il footer) serve aggiungere uno slot in `greeters.ts` e un `<ArtistGreeter slot="…" />` nel componente.
 
@@ -297,9 +293,7 @@ Questo è l'elenco di tutto ciò che **non** è definitivo. `npm run check:conte
 
 Non ho usato foto di stock né immagini generate: dove mancava una foto dell'artista c'è un segnaposto riconoscibile.
 
-- [ ] **Progetti:** `custom-01-main`, `custom-01-detail`, `custom-02-main`, `custom-02-detail`, `custom-02-wip-01`, `custom-03-main`, `custom-03-detail`
-- [ ] **Archivio** (una cartella per sottosezione): `bambini-01…03`. *(Characters, Abbigliamento, Cartoon e le due foto di About sono già quelle vere.)*
-- [ ] **Behind the scenes:** `scene-01-sketch`, `scene-02-brushes`, `scene-03-wip`, `scene-04-hands`, `scene-05-detail`
+- [x] **Foto vere:** archivio (Characters, Abbigliamento, Bambini, Cartoon), le due foto di About, la foto della prima custom e le due di Behind the scenes (lavoro a metà e risultato finale).
 - [ ] **Contatti:** `contact-sneaker`, `contact-detail`
 - [ ] *(facoltativa)* ritaglio della sneaker per la hero
 - [ ] **Immagine per i social** `public/og-image.png` (ora è uno screenshot della hero)
@@ -307,9 +301,9 @@ Non ho usato foto di stock né immagini generate: dove mancava una foto dell'art
 ### Testi da scrivere o confermare con l'artista
 
 - [ ] **Nome del brand e logo:** oggi i nomi non coincidono. Il logo, il titolo hero e il titolo SEO dicono "Art with a Soul" (dal brief); il footer e `og:site_name` dicono "Eliada Custom Lab" (`brand.name`). Scegli il nome definitivo e allinea `name`, `nameLines`, `hero.titleLines` e `seo` in `src/data/brand.ts`. Il marchio nell'header (un fiore disegnato) è provvisorio.
-- [ ] **Tre progetti:** nome, "THE IDEA" e "THE HANDWORK" sono segnaposto ("La prima/seconda/terza custom… (Testo da scrivere.)"). Non ho inventato nessuna storia.
+- [ ] **Prima custom:** nome, "THE IDEA" e "THE HANDWORK" sono segnaposto ("La prima custom… (Testo da scrivere.)"). Non ho inventato nessuna storia.
 - [ ] **Sei passaggi di "Made by hand":** testi del brief, volutamente generici, senza tecniche o materiali. Aggiungere dettagli (tipo di vernice, finitura…) solo se confermati.
-- [ ] **Appunti a margine** ("Hand-painted", "Little details", "Si comincia!"…): sono quelli del brief; adattali alle foto vere.
+- [ ] **Appunti a margine** ("Hand-painted" in About, "Si comincia!"…): sono quelli del brief; adattali alle foto vere.
 - [ ] **Didascalie e testi alternativi** delle foto: ora dicono "foto da sostituire".
 
 ### Informazioni mancanti

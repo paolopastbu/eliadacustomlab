@@ -99,6 +99,7 @@ export function FeaturedProjectSection({ project: p, index }: { project: Project
         src={p.main.src}
         alt={p.main.alt}
         placeholder={p.main.placeholder}
+        position={p.main.position}
         fill
         sizes="(min-width: 1024px) 46vw, 100vw"
       />
@@ -117,29 +118,31 @@ export function FeaturedProjectSection({ project: p, index }: { project: Project
         />
       </Pop>
 
-      {/* foto di dettaglio: più piccola, ruotata, sovrapposta al bordo */}
-      <Reveal
-        className={cn(
-          'absolute z-10 w-[42%] max-w-[270px]',
-          left ? 'bottom-[-2.4rem] right-[4%] lg:bottom-[5%] lg:right-[3%] xl:right-[-14%]' : 'bottom-[-2.4rem] left-[4%] lg:bottom-[5%] lg:left-[3%] xl:left-[-14%]',
-        )}
-        delay={0.2}
-        rotate={left ? -5 : 5}
-      >
-        <PolaroidPhoto
-          src={p.detail.src}
-          alt={p.detail.alt}
-          placeholder={p.detail.placeholder}
-          ratio="1 / 1"
-          frame="polaroid"
-          tape={index === 2 ? 'corner' : 'top'}
-          tapeTone={index === 0 ? 'lime' : 'cream'}
-          rotate={left ? 4 : -4}
-          caption={p.detail.note}
-          seed={index + 2}
-          sizes="(min-width: 1024px) 18vw, 40vw"
-        />
-      </Reveal>
+      {/* foto di dettaglio (facoltativa): più piccola, ruotata, sovrapposta al bordo */}
+      {p.detail && (
+        <Reveal
+          className={cn(
+            'absolute z-10 w-[42%] max-w-[270px]',
+            left ? 'bottom-[-2.4rem] right-[4%] lg:bottom-[5%] lg:right-[3%] xl:right-[-14%]' : 'bottom-[-2.4rem] left-[4%] lg:bottom-[5%] lg:left-[3%] xl:left-[-14%]',
+          )}
+          delay={0.2}
+          rotate={left ? -5 : 5}
+        >
+          <PolaroidPhoto
+            src={p.detail.src}
+            alt={p.detail.alt}
+            placeholder={p.detail.placeholder}
+            ratio="1 / 1"
+            frame="polaroid"
+            tape={index === 2 ? 'corner' : 'top'}
+            tapeTone={index === 0 ? 'lime' : 'cream'}
+            rotate={left ? 4 : -4}
+            caption={p.detail.note}
+            seed={index + 2}
+            sizes="(min-width: 1024px) 18vw, 40vw"
+          />
+        </Reveal>
+      )}
 
       {p.wip?.map((w, i) => (
         <Reveal

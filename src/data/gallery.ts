@@ -1,12 +1,12 @@
 /**
  * "The custom archive" — la galleria, divisa in 4 sottosezioni (di norma 3 foto ciascuna;
- * Characters e Cartoon ne hanno 4).
+ * Characters, Bambini e Cartoon ne hanno 4).
  *
  * OGNI SOTTOSEZIONE HA LA SUA CARTELLA:
  *
  *   public/images/gallery/characters/      characters-01 … 03
  *   public/images/gallery/abbigliamento/   abbigliamento-01 … 03
- *   public/images/gallery/bambini/         bambini-01 … 03
+ *   public/images/gallery/bambini/         bambini-01 … 04
  *   public/images/gallery/cartoon/         cartoon-01 … 03
  *
  * (gli originali pesanti vanno in photos-originali/gallery/<stessa cartella>/ e si
@@ -126,10 +126,11 @@ export const galleryGroups: GalleryGroup[] = [
     { id: 'abbigliamento-02', file: 'abbigliamento-02.jpeg', title: 'Beauty and the Beast', alt: 'Salopetta di jeans per bambini dipinta a mano con la Bella e la Bestia', frame: 'print', tape: 'corner', rotate: -1.3 },
     { id: 'abbigliamento-03', file: 'abbigliamento-03.jpeg', title: 'Spider-Man × Venom', alt: 'Giacca di jeans dipinta a mano sul retro con Spider-Man e Venom', frame: 'print', tape: 'top', rotate: 0.9 },
   ]),
-  group('bambini', 'Bambini', 'trio-tall', 'white', [
-    { id: 'bambini-01', file: 'bambini-01.svg', alt: 'Bambini, foto 1 — foto da sostituire', frame: 'print', tape: 'top', rotate: -1.6 },
-    { id: 'bambini-02', file: 'bambini-02.svg', alt: 'Bambini, foto 2 — foto da sostituire', frame: 'polaroid', tape: 'none', rotate: 1 },
-    { id: 'bambini-03', file: 'bambini-03.svg', alt: 'Bambini, foto 3 — foto da sostituire', frame: 'print', tape: 'corner', rotate: -0.8 },
+  group('bambini', 'Bambini', 'row', 'white', [
+    { id: 'bambini-01', file: 'bambini-01.jpeg', title: 'Winnie the Pooh', alt: 'Sneaker bianche da bambino dipinte a mano con Winnie the Pooh, il miele che cola, un\'ape e Tigro', frame: 'print', tape: 'top', rotate: -1.3 },
+    { id: 'bambini-02', file: 'bambini-02.jpeg', title: 'Spider-Man', alt: 'Sneaker da bambino dipinte a mano di rosso e blu, con la maschera e la ragnatela di Spider-Man', frame: 'print', tape: 'corner', rotate: 1.2 },
+    { id: 'bambini-03', file: 'bambini-03.jpeg', title: 'Toy Story', alt: 'Sneaker da bambino dipinte a mano, una come Buzz Lightyear verde e viola e una come Woody giallo, blu e a macchie da mucca', frame: 'print', tape: 'top', rotate: 0.9 },
+    { id: 'bambini-04', file: 'bambini-04.jpeg', alt: 'Sneaker da bambino dipinte a mano in due tonalità di verde e bianco', frame: 'print', tape: 'corner', rotate: -1.0 },
   ]),
   group('cartoon', 'Cartoon', 'row', 'cream', [
     { id: 'cartoon-01', file: 'cartoon-01.jpeg', alt: 'Sneaker basse dipinte a mano in stile cartoon, con contorni neri e pannelli turchese, rosa, giallo, viola e verde', frame: 'print', tape: 'corner', rotate: 1.2 },

@@ -14,8 +14,6 @@ export type GreeterSlot =
   | 'about'
   | 'process'
   | 'project-1'
-  | 'project-2'
-  | 'project-3'
   | 'archive'
   | 'scenes'
   | 'contact'
@@ -46,14 +44,6 @@ export const greeters: Record<GreeterSlot, GreeterConfig> = {
   'project-1': {
     src: '/images/Animated Painted Sneaker Showcase-2.gif',
     note: 'mostra la sneaker con gli schizzi di colore',
-  },
-  'project-2': {
-    src: '/images/Red-Haired Artist’s Sneaker Transformation-6.gif',
-    note: 'dipinge la sneaker bianca fino a farla rosa, occhi a cuoricino',
-  },
-  'project-3': {
-    src: '/images/Right-Edge Sneaker Peek Animation-3.gif',
-    note: 'spunta dal bordo con la sneaker',
   },
   archive: {
     src: '/images/Curious Inspection to Thumbs Up-7.gif',

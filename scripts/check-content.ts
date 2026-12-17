@@ -57,7 +57,7 @@ for (const p of projects) {
     if (/\(Testo da scrivere\.?\)/i.test(t)) add('todo', area, `il campo "${k}" contiene ancora "(Testo da scrivere.)"`)
   }
   checkImage(area, p.main.src, p.main.placeholder, 'foto principale')
-  checkImage(area, p.detail.src, p.detail.placeholder, 'foto di dettaglio')
+  if (p.detail) checkImage(area, p.detail.src, p.detail.placeholder, 'foto di dettaglio')
   p.wip?.forEach((w, i) => checkImage(area, w.src, w.placeholder, `foto work in progress ${i + 1}`))
 }
 

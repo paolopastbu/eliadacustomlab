@@ -27,20 +27,6 @@
     "still": "/images/_static/greeters/project-1-still.webp",
     "stillFrame": 7
   },
-  "project-2": {
-    "width": 370,
-    "height": 362,
-    "webp": "/images/_static/greeters/project-2.webp",
-    "still": "/images/_static/greeters/project-2-still.webp",
-    "stillFrame": 7
-  },
-  "project-3": {
-    "width": 361,
-    "height": 362,
-    "webp": "/images/_static/greeters/project-3.webp",
-    "still": "/images/_static/greeters/project-3-still.webp",
-    "stillFrame": 7
-  },
   "archive": {
     "width": 364,
     "height": 370,

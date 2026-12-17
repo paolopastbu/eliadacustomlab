@@ -36,24 +36,6 @@ interface Spec {
 }
 
 const specs: Spec[] = [
-  // projects
-  { file: 'projects/custom-01-main.svg', w: 1100, h: 1210, tone: 'peach', label: 'CUSTOM 01 · PRINCIPALE', hint: 'circa 10:11 · sneaker finita', doodle: 'sneaker' },
-  { file: 'projects/custom-01-detail.svg', w: 900, h: 900, tone: 'lime', label: 'CUSTOM 01 · DETTAGLIO', hint: 'quadrata 1:1 · particolare dipinto', doodle: 'star' },
-  { file: 'projects/custom-02-main.svg', w: 1200, h: 1200, tone: 'lilac', label: 'CUSTOM 02 · PRINCIPALE', hint: 'quadrata 1:1 · sneaker finita', doodle: 'sneaker' },
-  { file: 'projects/custom-02-detail.svg', w: 900, h: 900, tone: 'yellow', label: 'CUSTOM 02 · DETTAGLIO', hint: 'quadrata 1:1 · particolare dipinto', doodle: 'star' },
-  { file: 'projects/custom-02-wip-01.svg', w: 800, h: 1000, tone: 'cream', label: 'CUSTOM 02 · IN LAVORAZIONE', hint: '4:5 · work in progress', doodle: 'brush' },
-  { file: 'projects/custom-03-main.svg', w: 1080, h: 1200, tone: 'pink', label: 'CUSTOM 03 · PRINCIPALE', hint: 'circa 9:10 · sneaker finita', doodle: 'sneaker' },
-  { file: 'projects/custom-03-detail.svg', w: 900, h: 900, tone: 'peach', label: 'CUSTOM 03 · DETTAGLIO', hint: 'quadrata 1:1 · particolare dipinto', doodle: 'heart' },
-  // gallery — una cartella per sottosezione (3 foto ciascuna); le forme seguono i `layout` di src/data/gallery.ts
-  { file: 'gallery/bambini/bambini-01.svg', w: 960, h: 1500, tone: 'yellow', label: 'BAMBINI 01', hint: 'verticale 2:3', doodle: 'star' },
-  { file: 'gallery/bambini/bambini-02.svg', w: 960, h: 1500, tone: 'yellow', label: 'BAMBINI 02', hint: 'verticale 2:3', doodle: 'star' },
-  { file: 'gallery/bambini/bambini-03.svg', w: 960, h: 1500, tone: 'yellow', label: 'BAMBINI 03', hint: 'verticale 2:3', doodle: 'star' },
-  // behind the scenes
-  { file: 'process/scene-01-sketch.svg', w: 960, h: 1200, tone: 'cream', label: 'BOZZETTO SU CARTA', hint: 'verticale 4:5 · schizzo', doodle: 'pencil' },
-  { file: 'process/scene-02-brushes.svg', w: 1200, h: 960, tone: 'lime', label: 'MATITE E PENNELLI', hint: 'orizzontale 5:4 · tavolo di lavoro', doodle: 'brush' },
-  { file: 'process/scene-03-wip.svg', w: 1000, h: 1000, tone: 'pink', label: 'SCARPA A META', hint: 'quadrata 1:1 · lavorazione', doodle: 'sneaker' },
-  { file: 'process/scene-04-hands.svg', w: 960, h: 1200, tone: 'yellow', label: 'LE MANI AL LAVORO', hint: 'verticale 4:5 · mentre dipingi', doodle: 'brush' },
-  { file: 'process/scene-05-detail.svg', w: 1200, h: 960, tone: 'peach', label: 'IL TOCCO FINALE', hint: 'orizzontale 5:4 · dettaglio', doodle: 'star' },
   // hero / contact
   { file: 'hero/contact-sneaker.svg', w: 1200, h: 1200, tone: 'pink', label: 'CONTATTI · SNEAKER', hint: 'quadrata 1:1 · una tua sneaker', doodle: 'sneaker' },
   { file: 'hero/contact-detail.svg', w: 900, h: 900, tone: 'yellow', label: 'CONTATTI · DETTAGLIO', hint: 'quadrata 1:1 · particolare', doodle: 'star' },

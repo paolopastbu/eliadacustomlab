@@ -1,5 +1,6 @@
 /**
- * Creazioni in evidenza ("Selected works").
+ * Creazioni in evidenza ("Selected works"): per ora una sola, la prima custom.
+ * Per aggiungerne altre copia il blocco qui sotto, cambia `id`, `number`, `tone` e `side`.
  *
  * ⚠️ DA SCRIVERE: nomi e testi sono segnaposto neutri, NON informazioni reali.
  * Per ogni custom racconta in prima persona l'idea di partenza (idea) e il
@@ -15,6 +16,8 @@ export interface ProjectPhoto {
   placeholder?: boolean
   /** Annotazione manoscritta, breve e discreta */
   note?: string
+  /** quale parte della foto deve restare visibile quando viene ritagliata, es. '85% 50%' (predefinito: il centro) */
+  position?: string
 }
 
 export interface Project {
@@ -28,7 +31,8 @@ export interface Project {
   /** THE HANDWORK — lavoro manuale, colori, dettagli */
   handwork: string
   main: ProjectPhoto
-  detail: ProjectPhoto
+  /** foto di dettaglio, piccola e inclinata sul bordo della principale (facoltativa) */
+  detail?: ProjectPhoto
   /** fotografie work in progress (facoltative) */
   wip?: ProjectPhoto[]
   /** fondo della sezione */
@@ -50,74 +54,13 @@ export const projects: Project[] = [
     handwork:
       'Qui racconto il lavoro a mano: i colori che ho scelto, i dettagli, il tempo che ci è voluto. (Testo da scrivere.)',
     main: {
-      src: '/images/projects/custom-01-main.svg',
-      alt: 'Prima creazione in evidenza: sneaker dipinta a mano',
-      placeholder: true,
-      note: 'Hand-painted',
-    },
-    detail: {
-      src: '/images/projects/custom-01-detail.svg',
-      alt: 'Dettaglio della prima creazione',
-      placeholder: true,
-      note: 'Little details',
+      src: '/images/projects/custom-01-main.jpeg',
+      alt: 'Sneaker dipinte a mano in stile cartoon, con pannelli corallo, malva, azzurro e bianco e contorni neri',
+      placeholder: false,
+      // la scarpa è un po' spostata a destra: senza questo il ritaglio ne taglia la punta
+      position: '85% 50%',
     },
     tone: 'pink',
-    grain: false,
-    side: 'right',
-    placeholder: true,
-  },
-  {
-    id: 'custom-02',
-    number: '02',
-    name: 'La seconda custom',
-    idea: "Qui racconto da dove è partita questa custom: la richiesta, un personaggio, un colore, un'immagine. (Testo da scrivere.)",
-    handwork:
-      'Qui racconto il lavoro a mano: i colori che ho scelto, i dettagli, il tempo che ci è voluto. (Testo da scrivere.)',
-    main: {
-      src: '/images/projects/custom-02-main.svg',
-      alt: 'Seconda creazione in evidenza: sneaker dipinta a mano',
-      placeholder: true,
-      note: 'One brushstroke at a time',
-    },
-    detail: {
-      src: '/images/projects/custom-02-detail.svg',
-      alt: 'Dettaglio della seconda creazione',
-      placeholder: true,
-      note: 'Little details',
-    },
-    wip: [
-      {
-        src: '/images/projects/custom-02-wip-01.svg',
-        alt: 'Seconda creazione durante la lavorazione',
-        placeholder: true,
-        note: 'Work in progress',
-      },
-    ],
-    tone: 'lime',
-    grain: true,
-    side: 'left',
-    placeholder: true,
-  },
-  {
-    id: 'custom-03',
-    number: '03',
-    name: 'La terza custom',
-    idea: "Qui racconto da dove è partita questa custom: la richiesta, un personaggio, un colore, un'immagine. (Testo da scrivere.)",
-    handwork:
-      'Qui racconto il lavoro a mano: i colori che ho scelto, i dettagli, il tempo che ci è voluto. (Testo da scrivere.)',
-    main: {
-      src: '/images/projects/custom-03-main.svg',
-      alt: 'Terza creazione in evidenza: sneaker dipinta a mano',
-      placeholder: true,
-      note: 'Hand-painted',
-    },
-    detail: {
-      src: '/images/projects/custom-03-detail.svg',
-      alt: 'Dettaglio della terza creazione',
-      placeholder: true,
-      note: 'From my sketchbook',
-    },
-    tone: 'yellow',
     grain: false,
     side: 'right',
     placeholder: true,

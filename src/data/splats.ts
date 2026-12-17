@@ -31,10 +31,10 @@ export const splats: Record<'about' | 'process' | 'archive' | 'scenes' | 'contac
     { tone: 'yellow', seed: 61, r: 40, splatter: 8, className: 'bottom-[0.6%] left-[3vw] w-[34vw] max-w-[150px] md:bottom-[0.1%] md:left-[22vw] md:w-[19vw] lg:bottom-[1%] lg:left-[3%] lg:w-[14vw]' },
     { tone: 'lime', seed: 62, r: 30, splatter: 6, className: 'bottom-[0.2%] left-[44vw] w-[22vw] max-w-[150px] lg:bottom-[0.8%] lg:left-auto lg:right-[14%] lg:w-[8vw]', from: 5, delay: 0.5 },
   ],
-  // fondo bianco-carta (su telefono la nota "The final touch." sta in basso a sinistra: la macchia le sta accanto)
+  // fondo bianco-carta (su telefono e tablet la macchia gialla sta nello spazio a destra della prima foto; la rosa in basso, accanto alla GIF)
   scenes: [
     { tone: 'pink', seed: 71, r: 38, splatter: 8, className: 'bottom-[0.5%] left-[48vw] w-[24vw] max-w-[170px] lg:bottom-[3%] lg:left-[3%] lg:w-[13vw]' },
-    { tone: 'yellow', seed: 72, r: 32, splatter: 6, className: 'right-[4vw] top-[2.4%] w-[22vw] max-w-[150px] md:top-[3.9%] lg:right-[3%] lg:top-[44%] lg:w-[8vw]', from: 5, delay: 0.5 },
+    { tone: 'yellow', seed: 72, r: 32, splatter: 6, className: 'right-[3vw] top-[36%] w-[22vw] max-w-[150px] md:right-[8vw] md:top-[24%] md:w-[14vw] lg:right-[3%] lg:top-[44%] lg:w-[8vw]', from: 5, delay: 0.5 },
     { tone: 'lime', seed: 73, r: 26, splatter: 5, className: 'bottom-[4%] left-[40%] hidden w-[7vw] max-w-[110px] lg:block', delay: 0.6 },
   ],
   // fondo lime

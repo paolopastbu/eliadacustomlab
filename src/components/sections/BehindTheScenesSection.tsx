@@ -1,5 +1,5 @@
 import { copy } from '../../data/copy'
-import { scenes, type Scene } from '../../data/process'
+import { scenes } from '../../data/process'
 import { cn } from '../../lib/cn'
 import { BrushStroke } from '../decorations/BrushStroke'
 import { HandArrow } from '../decorations/HandArrow'
@@ -15,20 +15,16 @@ import { Reveal } from '../ui/Reveal'
 import { PaintSplats } from '../decorations/PaintSplats'
 import { splats } from '../../data/splats'
 
-const RATIO: Record<Scene['shape'], string> = { portrait: '4 / 5', landscape: '5 / 4', square: '1 / 1' }
-
 /**
  * Composizione "pagina di sketchbook": le foto sono incollate a mano su una
- * pagina a quadretti, ognuna con il suo appunto, in sequenza dal primo schizzo
- * al tocco finale. Su mobile la sequenza scende a zig-zag, come sfogliando.
+ * pagina a quadretti, ognuna con il suo appunto, dal lavoro a metà al tocco
+ * finale. Su mobile la sequenza scende a zig-zag, come sfogliando.
+ * Una riga per foto (nello stesso ordine di `scenes`).
  */
 const PLACE = [
   // desktop (12 colonne): colonne, offset verticale, posizione appunto
-  { col: 'lg:col-span-3 lg:col-start-1 lg:row-start-1', mt: 'lg:mt-4', mobile: 'w-[66%] mr-auto', noteSide: 'left' },
-  { col: 'lg:col-span-5 lg:col-start-4 lg:row-start-1', mt: 'lg:mt-24', mobile: 'w-[84%] ml-auto', noteSide: 'right' },
-  { col: 'lg:col-span-3 lg:col-start-10 lg:row-start-1', mt: 'lg:mt-2', mobile: 'w-[70%] mr-auto', noteSide: 'left' },
-  { col: 'lg:col-span-3 lg:col-start-2 lg:row-start-2', mt: 'lg:mt-10', mobile: 'w-[62%] ml-auto', noteSide: 'right' },
-  { col: 'lg:col-span-5 lg:col-start-6 lg:row-start-2', mt: 'lg:mt-0', mobile: 'w-[88%] mr-auto', noteSide: 'left' },
+  { col: 'lg:col-span-4 lg:col-start-2 lg:row-start-1', mt: 'lg:mt-2', mobile: 'w-[78%] md:w-[56%] mr-auto', noteSide: 'left' },
+  { col: 'lg:col-span-4 lg:col-start-7 lg:row-start-1', mt: 'lg:mt-24', mobile: 'w-[78%] md:w-[56%] ml-auto', noteSide: 'right' },
 ] as const
 
 export function BehindTheScenesSection() {
@@ -71,14 +67,14 @@ export function BehindTheScenesSection() {
                       src={s.src}
                       alt={s.alt}
                       placeholder={s.placeholder}
-                      ratio={RATIO[s.shape]}
+                      ratio={s.ratio}
                       frame={s.frame}
                       tape={s.tape}
                       tapeTone={i % 2 ? 'pink' : 'cream'}
                       rotate={s.rotate}
                       caption={s.frame === 'polaroid' ? s.caption : undefined}
                       seed={i + 3}
-                      sizes="(min-width: 1024px) 34vw, 80vw"
+                      sizes="(min-width: 1024px) 32vw, 78vw"
                     />
                   </Reveal>
                   {/* appunto e freccia verso la foto successiva */}
@@ -108,25 +104,16 @@ export function BehindTheScenesSection() {
             )
           })}
 
-          {/* frecce di collegamento tra le foto (solo desktop) */}
-          <Pop className="pointer-events-none absolute left-[10.5%] top-[34%] hidden w-[6%] lg:block" delay={0.5}>
-            <HandArrow w={90} h={46} seed={61} curve={0.3} delay={0.4} />
-          </Pop>
-          <Pop className="pointer-events-none absolute left-[67.5%] top-[40%] hidden w-[6%] lg:block" delay={0.6}>
-            <HandArrow w={90} h={60} seed={62} curve={0.36} delay={0.4} flipY />
-          </Pop>
-          <Pop className="pointer-events-none absolute left-[78%] top-[46%] hidden w-[9%] lg:block" delay={0.5}>
-            <HandArrow w={100} h={70} seed={63} curve={0.42} delay={0.4} flip />
-          </Pop>
-          <Pop className="pointer-events-none absolute left-[34%] top-[78%] hidden w-[6%] lg:block" delay={0.5}>
-            <HandArrow w={90} h={50} seed={64} curve={0.3} delay={0.4} flipY />
+          {/* freccia dal lavoro a metà al risultato (solo desktop; su mobile sta accanto agli appunti) */}
+          <Pop className="pointer-events-none absolute left-[44%] top-[26%] hidden w-[9%] lg:block" delay={0.5}>
+            <HandArrow w={100} h={62} seed={61} curve={0.34} delay={0.4} />
           </Pop>
 
           {/* spazi vuoti riempiti da piccoli segni */}
-          <Pop className="pointer-events-none absolute left-[5%] top-[58%] hidden w-[10%] max-w-[130px] lg:block" delay={0.5}>
+          <Pop className="pointer-events-none absolute left-[0%] top-[46%] hidden w-[8%] max-w-[110px] lg:block" delay={0.5}>
             <HandDrawnFlower variant="tulip" seed={17} tone="pink" className="w-full" />
           </Pop>
-          <Pop className="pointer-events-none absolute left-[60%] top-[74%] hidden w-12 lg:block" delay={0.8}>
+          <Pop className="pointer-events-none absolute left-[56%] top-[1.5%] hidden w-12 lg:block" delay={0.8}>
             <HandStar kind="five" size={48} seed={7} fillTone="yellow" delay={1} />
           </Pop>
         </ol>

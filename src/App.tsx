@@ -24,7 +24,7 @@ export default function App() {
         <HeroSection />
         <AboutSection />
         <HandmadeProcessSection />
-        {/* Le tre creazioni condividono un solo titolo accessibile */}
+        {/* Le creazioni in evidenza condividono un solo titolo accessibile */}
         <section aria-labelledby="works-title">
           <h2 id="works-title" className="sr-only">
             {copy.works.srTitle}
