@@ -12,6 +12,7 @@ import { HandStar } from '../decorations/HandStar'
 import { MaskingTape } from '../decorations/MaskingTape'
 import { PaperTexture } from '../decorations/PaperTexture'
 import { ArtistGreeter } from '../ui/ArtistGreeter'
+import { SocialIcon, isSocialKind } from '../ui/SocialIcon'
 import { Scribble } from '../decorations/Scribble'
 import { EditorialFrame } from '../ui/EditorialFrame'
 import { Photo } from '../ui/Photo'
@@ -26,7 +27,9 @@ export function ContactSection() {
   const photos = { main: c.photo, small: c.photoSecondary }
   const primary = getPrimaryChannel()
   const [hint, setHint] = useState(false)
-  const others = activeChannels.filter((ch) => ch !== primary)
+  // Instagram e TikTok hanno il loro pulsante con il logo; gli altri canali (se compilati) restano link di testo
+  const socials = activeChannels.filter((ch) => isSocialKind(ch.kind))
+  const others = activeChannels.filter((ch) => ch !== primary && !isSocialKind(ch.kind))
 
   return (
     <section id={c.id} tabIndex={-1} aria-labelledby="contact-title" className="section has-greeter bg-lime outline-none">
@@ -82,8 +85,27 @@ export function ContactSection() {
                   </p>
                 )}
 
+                {socials.length > 0 && (
+                  <ul className="mt-6 flex list-none flex-wrap gap-3 p-0">
+                    {socials.map((ch) => (
+                      <li key={ch.kind}>
+                        <a
+                          className="btn-pill btn-pill--social"
+                          href={channelHref(ch)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${ch.label} ${channelDisplay(ch)} (si apre in una nuova scheda)`}
+                        >
+                          {isSocialKind(ch.kind) && <SocialIcon kind={ch.kind} className="btn-social-icon" />}
+                          {ch.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
                 {others.length > 0 && (
-                  <ul className="mt-7 flex list-none flex-wrap gap-x-7 gap-y-2 p-0">
+                  <ul className="mt-6 flex list-none flex-wrap gap-x-7 gap-y-2 p-0">
                     {others.map((ch) => (
                       <li key={ch.kind}>
                         <a

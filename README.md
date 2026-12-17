@@ -222,7 +222,12 @@ Apri `src/data/contacts.ts` e compila **solo i canali che esistono davvero**; qu
 { kind: 'email',     label: 'Email',     value: 'ciao@dominio.it' },
 ```
 
-Il pulsante **"Raccontami la tua idea"** apre il canale indicato in `primaryChannel` (se lasci `''`, il primo canale compilato).
+Ora sono compilati **Instagram** e **TikTok** (`eliada.customlab`); WhatsApp ed email sono vuoti e non compaiono.
+
+In fondo alla sezione contatti ci sono **due pulsanti, Instagram e TikTok**, ognuno con il suo logo ufficiale (`src/components/ui/SocialIcon.tsx`:
+glifo monocolore dalla raccolta Simple Icons, CC0; i marchi restano dei loro proprietari). Se compili anche WhatsApp o l'email, compaiono come link di testo sotto i pulsanti.
+
+Il pulsante **"Raccontami la tua idea"** apre il canale indicato in `primaryChannel` (se lasci `''`, il primo canale compilato: ora Instagram).
 Instagram, WhatsApp e TikTok si aprono in una nuova scheda, l'email apre il programma di posta.
 Finché non c'è nessun contatto, il pulsante mostra ai visitatori "I miei contatti arrivano a breve." (in sviluppo mostra invece un promemoria per te).
 Il pulsante **"Creiamo insieme"** nell'header scorre fluido fino alla sezione contatti.

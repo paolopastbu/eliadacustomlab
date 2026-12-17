@@ -305,6 +305,20 @@
     box-shadow: 4px 4px 0 0 var(--color-pink);
   }
 
+  /* pulsanti dei social: pillola bianca con il logo ufficiale (glifo monocolore) davanti al nome */
+  .btn-pill--social {
+    padding: 0.85em 1.5em;
+  }
+  .btn-pill--social:hover,
+  .btn-pill--social:focus-visible {
+    box-shadow: 4px 4px 0 0 var(--color-pink);
+  }
+  .btn-social-icon {
+    width: 1.35em;
+    height: 1.35em;
+    flex: none;
+  }
+
   /* sottolineatura a pennarello al passaggio (link testuali) */
   .link-ink {
     color: inherit;

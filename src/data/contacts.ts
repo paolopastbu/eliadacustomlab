@@ -1,10 +1,14 @@
 /**
  * Canali di contatto.
  *
- * ⚠️ DA COMPILARE: nessun contatto è ancora stato fornito. Inserisci SOLO i
- * canali realmente attivi (lascia `value: ''` per quelli che non usi: non
- * vengono mostrati). Il pulsante "Raccontami la tua idea" apre il canale
- * indicato in `primaryChannel` (se vuoto, il primo canale compilato).
+ * Inserisci SOLO i canali realmente attivi (lascia `value: ''` per quelli che
+ * non usi: non vengono mostrati). Il pulsante "Raccontami la tua idea" apre il
+ * canale indicato in `primaryChannel` (se vuoto, il primo canale compilato).
+ * Instagram e TikTok compaiono anche come due pulsanti con il loro logo, in fondo
+ * alla sezione contatti; WhatsApp ed email, se li compili, come link di testo.
+ *
+ * Al momento sono attivi solo Instagram e TikTok. WhatsApp ed email: da compilare
+ * solo se l'artista li vuole pubblicare.
  *
  *  - instagram → solo username, senza @        es. 'nomeprofilo'
  *  - tiktok    → solo username, senza @        es. 'nomeprofilo'
@@ -22,9 +26,9 @@ export interface ContactChannel {
 }
 
 export const contactChannels: ContactChannel[] = [
-  { kind: 'instagram', label: 'Instagram', value: '' },
+  { kind: 'instagram', label: 'Instagram', value: 'eliada.customlab' },
   { kind: 'whatsapp', label: 'WhatsApp', value: '', prefill: "Ciao! Ho un'idea per una custom." },
-  { kind: 'tiktok', label: 'TikTok', value: '' },
+  { kind: 'tiktok', label: 'TikTok', value: 'eliada.customlab' },
   { kind: 'email', label: 'Email', value: '', prefill: 'Una custom per me' },
 ]
 
